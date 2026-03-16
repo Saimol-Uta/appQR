@@ -1,9 +1,20 @@
-<header class="header">
-    <div class="title">
+<!-- Header: Top bar with title and actions -->
+<header class="bg-surface border-b border-border px-4 sm:px-6 py-3 flex items-center justify-between min-h-[56px]">
+    <h1 class="text-base font-semibold text-text-primary truncate">
         Sistema de Quejas y Reclamos
-    </div>
+    </h1>
 
-    <button (click)="logout()">
+    <button (click)="logout()" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium
+               text-text-secondary hover:text-error hover:bg-error-bg
+               border border-transparent hover:border-error/20
+               transition-colors duration-150 cursor-pointer min-h-[44px]" aria-label="Cerrar sesión">
+        <!-- Logout icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+        </svg>
         Salir
     </button>
 </header>

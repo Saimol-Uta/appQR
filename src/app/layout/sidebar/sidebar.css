@@ -1,18 +1,1 @@
-.sidebar{
-  width:240px;
-  background:#1e293b;
-  color:white;
-  padding:20px;
-}
-
-.logo{
-  margin-bottom:30px;
-}
-
-.menu-item{
-  display:block;
-  padding:10px;
-  margin-bottom:5px;
-  color:white;
-  text-decoration:none;
-}
+/* All styles handled by Tailwind utilities in the template */

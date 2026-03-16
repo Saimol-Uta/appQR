@@ -1,16 +1,1 @@
-.layout{
-  display:flex;
-  height:100vh;
-}
-
-.content{
-  flex:1;
-  display:flex;
-  flex-direction:column;
-}
-
-.page{
-  padding:20px;
-  background:#f5f6fa;
-  flex:1;
-}
+/* All styles handled by Tailwind utilities in the template */

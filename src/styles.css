@@ -1,47 +1,56 @@
 @import "tailwindcss";
 
-/*
- * Multiple @source directives to cover all path-resolution scenarios
- * in Angular 21's esbuild + PostCSS pipeline.
- * Tailwind v4 resolves these relative to the CSS file's directory.
- */
 @source "./**/*.html";
 @source "./**/*.ts";
 @source "../src/**/*.html";
 @source "../src/**/*.ts";
 
 /*
- * ─── DESIGN SYSTEM ──────────────────────────────────────────
- * Primary:      Steel Gray   #434C54
- * Primary dark: #353D44
- * Primary deep: #282F35
- * Primary light:#EAECEE
- * Sidebar:      #2C3338
- * Page bg:      Slate 50    #f8fafc
- * Surface:      White       #ffffff
- * Border:       Slate 200   #e2e8f0
- * Text:         Slate 900 / 500
- * Error:        Red 600     #dc2626
- * Success:      Emerald 600 #059669
+ * ─── DESIGN SYSTEM: Professional Automotive Dashboard ──────
+ *
+ * Aesthetic: Clean corporate SaaS with dark steel sidebar,
+ *           white content surfaces, indigo accent actions.
+ *
+ * Palette:
+ *   Sidebar      #1C2126 (deep charcoal)
+ *   Primary      #434C54 (steel gray)
+ *   Accent       #4F46E5 (indigo 600)
+ *   Page bg      #F1F5F9 (slate 100)
+ *   Surface      #FFFFFF
+ *   Border       #E2E8F0 (slate 200)
+ *   Text         #0F172A / #64748B (slate 900/500)
+ *
+ * Typography: Inter, system fallback
+ * Radius:     lg (0.5rem) default, xl for cards
+ * Shadows:    sm for cards, md for elevated elements
  * ─────────────────────────────────────────────────────────────
  */
 
 @theme {
+    /* ── Neutrals / Chrome ── */
     --color-primary: #434C54;
     --color-primary-hover: #353D44;
     --color-primary-light: #EAECEE;
 
-    --color-sidebar: #2C3338;
-    --color-sidebar-hover: #434C54;
-    --color-sidebar-active: #434C54;
+    --color-sidebar: #1C2126;
+    --color-sidebar-hover: #2C3338;
+    --color-sidebar-active: #353D44;
 
     --color-surface: #ffffff;
-    --color-page: #f8fafc;
+    --color-page: #F1F5F9;
     --color-border: #e2e8f0;
 
+    /* ── Accent (Indigo) ── */
+    --color-accent: #4F46E5;
+    --color-accent-hover: #4338CA;
+    --color-accent-light: #EEF2FF;
+
+    /* ── Text ── */
     --color-text-primary: #0f172a;
     --color-text-secondary: #64748b;
+    --color-text-muted: #94a3b8;
 
+    /* ── Semantic ── */
     --color-error: #dc2626;
     --color-error-bg: #fef2f2;
     --color-success: #059669;
@@ -76,13 +85,14 @@ body {
     background-color: var(--color-page);
     color: var(--color-text-primary);
     font-size: 0.9375rem;
+    /* 15px */
     line-height: 1.6;
 }
 
 /* ─── FOCUS RING (WCAG 2.1 AA) ───────────────────────────── */
 
 :focus-visible {
-    outline: 2px solid var(--color-primary);
+    outline: 2px solid var(--color-accent);
     outline-offset: 2px;
     border-radius: 4px;
 }

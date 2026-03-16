@@ -1,19 +1,25 @@
-<aside class="sidebar">
+<!-- Sidebar: Dark navigation panel -->
+<aside class="w-60 bg-sidebar text-white flex flex-col shrink-0 overflow-y-auto">
 
-  <h2 class="logo">
-    Concesionario
-  </h2>
+    <!-- Brand -->
+    <div class="px-5 pt-6 pb-8">
+        <h2 class="text-lg font-bold tracking-tight text-white">
+            Concesionario
+        </h2>
+        <p class="text-xs text-text-muted mt-0.5">Gestión de Quejas</p>
+    </div>
 
-  <nav>
+    <!-- Navigation -->
+    <nav class="flex-1 px-3 space-y-1" aria-label="Menú principal">
+        @for (item of menu; track item.route) {
+        <a [routerLink]="item.route" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300
+                   hover:bg-sidebar-hover hover:text-white
+                   transition-colors duration-150 min-h-[44px]">
+            {{item.label}}
+        </a>
+        }
+    </nav>
 
-    @for (item of menu; track item.route) {
-
-      <a [routerLink]="item.route" class="menu-item">
-        {{item.label}}
-      </a>
-
-    }
-
-  </nav>
-
+    <!-- Footer spacer -->
+    <div class="p-4"></div>
 </aside>

@@ -1,7 +1,1 @@
-.header{
-    background:white;
-    padding:15px;
-    display:flex;
-    justify-content:space-between;
-    border-bottom:1px solid #ddd;
-}
+/* All styles handled by Tailwind utilities in the template */
