@@ -6,14 +6,23 @@
     <title>Concesionario — Quejas y Reclamos</title>
     <base href="/">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#F1F5F9">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
-<body>
-    <app-root></app-root>
+<body class="min-h-screen bg-page text-text-primary antialiased selection:bg-accent/20">
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <div class="absolute -left-20 -top-24 h-72 w-72 rounded-full bg-accent/12 blur-3xl"></div>
+        <div class="absolute -right-28 top-1/4 h-80 w-80 rounded-full bg-primary/10 blur-3xl"></div>
+        <div
+            class="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_0%,rgba(241,245,249,0.92)_70%,rgba(241,245,249,1)_100%)]">
+        </div>
+    </div>
+
+    <app-root class="block min-h-screen"></app-root>
 </body>
 
 </html>
