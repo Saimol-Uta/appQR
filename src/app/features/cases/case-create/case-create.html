@@ -1,0 +1,17 @@
+<h2>Nuevo Caso</h2>
+
+<label>Título</label>
+
+<input
+[(ngModel)]="title"
+/>
+
+<label>Descripción</label>
+
+<textarea
+[(ngModel)]="description"
+></textarea>
+
+<button (click)="save()">
+Guardar
+</button>
