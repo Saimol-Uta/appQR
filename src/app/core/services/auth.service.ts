@@ -1,38 +1,101 @@
-import { Injectable, signal } from '@angular/core';
+import { computed, Injectable, signal } from '@angular/core';
+
+export interface SessionUser {
+    id: number;
+    username: string;
+    fullname: string;
+    role: 'ADMIN' | 'SUPERVISOR' | 'ASESOR' | 'RECEPCION' | 'GERENCIA';
+}
 
 @Injectable({
-  providedIn: 'root'
+    providedIn: 'root'
 })
 export class AuthService {
 
-  user = signal<any | null>(null);
+    // el readonly es para que no se pueda modificar el valor de la clave, solo se puede usar para acceder a ella
+    private readonly storageKey = 'user';
 
-  login(username: string, password: string) {
+    user = signal<SessionUser | null>(this.readUserFromStorage());
 
-    if (username === 'admin' && password === '123456') {
+    // el computed es para crear una propiedad que se actualiza automáticamente cuando cambia el valor de la señal, en este caso, isAuthenticated se actualiza cuando cambia el valor de user
+    isAuthenticated = computed(() => this.user()?.role ?? null);
+    userRole = computed(() => this.user()?.role ?? null);
+    login(username: string, password: string) {
 
-      const user = {
-        id: 1,
-        name: 'Administrador'
-      };
+        const mockUsers: Array<SessionUser & { password: string }> = [
+            {
+                id: 1,
+                username: 'admin',
+                fullname: 'Administrador',
+                role: 'ADMIN',
+                password: '123456'
+            },
+            {
+                id: 2,
+                username: 'supervisor',
+                fullname: 'Supervisor',
+                role: 'SUPERVISOR',
+                password: '123456'
+            },
+            {
+                id: 3,
+                username: 'asesor',
+                fullname: 'Asesor',
+                role: 'ASESOR',
+                password: '123456'
+            },
+            {
+                id: 4,
+                username: 'recepcion',
+                fullname: 'Recepcion',
+                role: 'RECEPCION',
+                password: '123456'
+            },
+            {
+                id: 5,
+                username: 'gerencia',
+                fullname: 'Gerencia',
+                role: 'GERENCIA',
+                password: '123456'
+            }
+        ];
 
-      this.user.set(user);
+        const found = mockUsers.find(user => user.username === username && user.password === password);
 
-      localStorage.setItem('user', JSON.stringify(user));
+        if (!found) return false;
 
-      return true;
+        const sessionUser: SessionUser = {
+            id: found.id,
+            username: found.username,
+            fullname: found.fullname,
+            role: found.role
+        };
+
+        this.user.set(sessionUser);
+        localStorage.setItem(this.storageKey, JSON.stringify(sessionUser));
+
+        return true;
     }
 
-    return false;
-  }
+    logout() {
+        this.user.set(null);
+        localStorage.removeItem(this.storageKey);
+    }
 
-  logout() {
-    this.user.set(null);
-    localStorage.removeItem('user');
-  }
+    isLogged() {
+        return !!localStorage.getItem(this.storageKey);
+    }
 
-  isLogged() {
-    return !!localStorage.getItem('user');
-  }
+    readUserFromStorage() {
+        const raw = localStorage.getItem(this.storageKey);
+        if (!raw) return null;
+
+        try {
+            return JSON.parse(raw) as SessionUser;
+        } catch (e) {
+            console.error('Valio carpeta ;-;', e);
+            return null;
+        }
+    }
 
 }

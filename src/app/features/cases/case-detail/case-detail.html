@@ -1,0 +1,63 @@
+@if (caseItem(); as item) {
+  <section class="case-detail">
+    <div class="panel">
+      <h2>{{ item.caseNumber }} - {{ item.title }}</h2>
+      <p>{{ item.description }}</p>
+    </div>
+
+    <div class="detail-grid">
+      <div class="panel">
+        <h3>Información del cliente</h3>
+        <p><strong>Cliente:</strong> {{ client()?.fullName }}</p>
+        <p><strong>Email:</strong> {{ client()?.email }}</p>
+        <p><strong>Teléfono:</strong> {{ client()?.phone }}</p>
+      </div>
+
+      <div class="panel">
+        <h3>Vehículo</h3>
+        <p><strong>Placa:</strong> {{ vehicle()?.plate }}</p>
+        <p><strong>Marca:</strong> {{ vehicle()?.brand }}</p>
+        <p><strong>Modelo:</strong> {{ vehicle()?.model }}</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Asignación de caso</h3>
+
+      <select [(ngModel)]="assignedUserId">
+        <option [ngValue]="null">Seleccione responsable</option>
+        @for (user of users(); track user.id) {
+          <option [ngValue]="user.id">{{ user.fullName }} - {{ user.role }}</option>
+        }
+      </select>
+
+      <button class="btn-primary" (click)="assignCase()">
+        Asignar caso
+      </button>
+    </div>
+
+    <div class="panel">
+      <h3>Historial de seguimiento</h3>
+
+      <div class="tracking-form">
+        <textarea
+          [(ngModel)]="trackingComment"
+          placeholder="Ingrese observación o seguimiento"
+        ></textarea>
+
+        <button class="btn-primary" (click)="addTracking()">
+          Agregar seguimiento
+        </button>
+      </div>
+
+      <div class="tracking-list">
+        @for (item of tracking(); track item.id) {
+          <div class="tracking-item">
+            <p class="comment">{{ item.comment }}</p>
+            <small>{{ item.createdAt }}</small>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+}

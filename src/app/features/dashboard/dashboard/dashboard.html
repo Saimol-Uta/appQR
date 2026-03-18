@@ -1,0 +1,55 @@
+<section class="dashboard">
+  <div class="page-header">
+    <h2>Dashboard</h2>
+    <a routerLink="/cases/create" class="btn-primary">Nuevo caso</a>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <span class="label">Total de casos</span>
+      <strong>{{ totalCases() }}</strong>
+    </div>
+
+    <div class="stat-card">
+      <span class="label">Casos abiertos</span>
+      <strong>{{ openCases() }}</strong>
+    </div>
+
+    <div class="stat-card">
+      <span class="label">Casos cerrados</span>
+      <strong>{{ closedCases() }}</strong>
+    </div>
+
+    <div class="stat-card">
+      <span class="label">Alta prioridad</span>
+      <strong>{{ highPriorityCases() }}</strong>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Casos recientes</h3>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Número</th>
+          <th>Título</th>
+          <th>Prioridad</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of recentCases(); track item.id) {
+          <tr>
+            <td>
+              <a [routerLink]="['/cases', item.id]">{{ item.caseNumber }}</a>
+            </td>
+            <td>{{ item.title }}</td>
+            <td>{{ item.priorityId }}</td>
+            <td>{{ item.statusId }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
