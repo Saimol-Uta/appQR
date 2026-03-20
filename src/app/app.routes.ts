@@ -6,6 +6,9 @@ import { CaseList } from './features/cases/case-list/case-list';
 import { authGuard } from './core/guards/auth.guard';
 import { Dashboard } from './features/dashboard/dashboard/dashboard';
 import { CaseDetail } from './features/cases/case-detail/case-detail';
+import { ClientsList } from './features/clients/clients-list/clients-list';
+import { ClientsCreat } from './features/clients/clients-creat/clients-creat';
+import { ClientsDetail } from './features/clients/clients-detail/clients-detail';
 
 export const routes: Routes = [
     {
@@ -20,7 +23,7 @@ export const routes: Routes = [
         children: [
             {
                 path: '',
-                redirectTo: 'cases',
+                redirectTo: 'dashboard',
                 pathMatch: 'full'
             },
             {
@@ -41,7 +44,20 @@ export const routes: Routes = [
             {
                 path: 'cases/:id',
                 component: CaseDetail
+            },
+            {
+                path: 'clients',
+                component: ClientsList
+            },
+            {
+                path: 'clients/create',
+                component: ClientsCreat
+            },
+            {
+                path: 'clients/:id',
+                component: ClientsDetail
             }
+
         ]
     },
 

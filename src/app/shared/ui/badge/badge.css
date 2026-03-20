@@ -1,0 +1,50 @@
+:host {
+  display: inline-block;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ui-badge--sm .badge {
+  padding: 4px 8px;
+  font-size: 0.75rem;
+}
+
+.ui-badge--md .badge {
+  padding: 6px 10px;
+  font-size: 0.82rem;
+}
+
+.ui-badge--rounded .badge {
+  border-radius: 999px;
+}
+
+.ui-badge--default .badge {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.ui-badge--success .badge {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.ui-badge--warning .badge {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.ui-badge--danger .badge {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.ui-badge--info .badge {
+  background: #dbeafe;
+  color: #1d4ed8;
+}

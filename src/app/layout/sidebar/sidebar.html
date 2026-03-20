@@ -1,12 +1,13 @@
-<aside class="w-64 h-screen min-h-screen bg-sidebar text-white flex flex-col shrink-0 overflow-y-auto border-r border-sidebar-border"
+<aside
+    class="w-64 h-screen min-h-screen bg-sidebar text-white flex flex-col shrink-0 overflow-y-auto border-r border-sidebar-border"
     role="navigation" aria-label="Menú principal">
 
     <!-- Brand -->
-    <a routerLink="/dashboard"
-        class="flex items-center gap-3.5 px-5 pt-6 pb-5 no-underline group"
+    <a routerLink="/dashboard" class="flex items-center gap-3.5 px-5 pt-6 pb-5 no-underline group"
         aria-label="Ir al dashboard">
         <!-- QR logo icon -->
-        <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-accent/20 ring-1 ring-accent/30 shadow-lg shadow-accent/20 group-hover:bg-accent/30 transition-colors duration-200">
+        <div
+            class="flex items-center justify-center w-10 h-10 rounded-xl bg-accent/20 ring-1 ring-accent/30 shadow-lg shadow-accent/20 group-hover:bg-accent/30 transition-colors duration-200">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-accent" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
                 aria-hidden="true">
@@ -34,8 +35,7 @@
     <!-- Navigation -->
     <nav class="flex-1 px-2.5 space-y-0.5 pb-4" aria-label="Menú principal">
         @for (item of menu; track item.route) {
-        <a [routerLink]="item.route" routerLinkActive="nav-active"
-            class="group flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400
+        <a [routerLink]="item.route" routerLinkActive="nav-active" class="group flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400
                hover:bg-sidebar-hover hover:text-white
                transition-all duration-150 min-h-11 no-underline">
 

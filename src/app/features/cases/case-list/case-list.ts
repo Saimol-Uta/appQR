@@ -2,6 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { MockDbService } from '../../../core/services/mock-db.service';
 import { RouterLink } from "@angular/router";
 import { FormsModule } from '@angular/forms';
+import { getPriorityClass, getPriorityLabel, getStatusLabel, getStatusVariant } from '../utils/case-ui.utils';
 
 @Component({
     selector: 'app-case-list',
@@ -11,6 +12,12 @@ import { FormsModule } from '@angular/forms';
 })
 export class CaseList {
     db = inject(MockDbService);
+
+    statusLabel = getStatusLabel
+    statusVariant = getStatusVariant
+    priorityLabel = getPriorityLabel
+    priorityClass = getPriorityClass
+
     cases = this.db.cases;
     clientes = this.db.clients;
     search = signal('');
