@@ -1,12 +1,12 @@
 import { Component, inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { MockDbService } from '../../../core/services/mock-db.service';
 import { FormsModule } from '@angular/forms';
 import { ComplaintCase } from '../../../core/interfaces/case.interface';
 
 @Component({
   selector: 'app-case-create',
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink],
   templateUrl: './case-create.html',
   styleUrl: './case-create.css',
 })
