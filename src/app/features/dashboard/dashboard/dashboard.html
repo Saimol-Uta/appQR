@@ -4,15 +4,17 @@
     <!-- Page Header -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-            <h2 class="text-xl font-bold text-text-primary">Dashboard</h2>
+            <p class="text-xs font-medium text-text-muted uppercase tracking-widest mb-1">Panel de control</p>
+            <h2 class="text-2xl font-bold text-text-primary tracking-tight">Dashboard</h2>
             <p class="text-sm text-text-secondary mt-0.5">Resumen general de quejas y reclamos</p>
         </div>
         <a routerLink="/cases/create"
             class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold
                bg-accent hover:bg-accent-hover text-white
-               shadow-md shadow-accent/20 hover:shadow-lg hover:shadow-accent/30
+               shadow-md shadow-accent/25 hover:shadow-lg hover:shadow-accent/35
                transition-all duration-200 min-h-11 no-underline
-               focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2">
+               focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2
+               active:scale-[0.98]">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                 aria-hidden="true">
@@ -23,37 +25,43 @@
         </a>
     </div>
 
-    <!-- Stats Grid -->
+    <!-- Stats Grid — Signature: left-edge bars encode meaning -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" role="list" aria-label="Estadísticas">
 
         <!-- Total -->
         <div role="listitem"
-            class="group bg-surface rounded-xl border border-border p-5
-                   hover:shadow-md hover:border-accent/20 transition-all duration-200">
-            <div class="flex items-center justify-between mb-3">
-                <span class="text-sm font-medium text-text-secondary">Total de casos</span>
-                <div class="w-9 h-9 rounded-lg bg-accent/10 flex items-center justify-center
-                           group-hover:bg-accent/20 transition-colors duration-200">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-[18px] h-[18px] text-accent"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round" aria-hidden="true">
+            class="stat-bar-indigo group bg-surface rounded-xl border border-border p-5
+                   hover:shadow-md hover:border-accent/25 transition-all duration-200">
+            <div class="flex items-start justify-between mb-4">
+                <div>
+                    <p class="text-xs font-semibold text-text-muted uppercase tracking-wide">Total</p>
+                    <p class="text-sm text-text-secondary mt-0.5">Casos registrados</p>
+                </div>
+                <div class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center shrink-0
+                            group-hover:bg-accent/20 transition-colors duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-[15px] h-[15px] text-accent"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
                         <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
                     </svg>
                 </div>
             </div>
-            <strong class="text-2xl font-bold text-text-primary">{{ totalCases() }}</strong>
+            <strong class="text-3xl font-extrabold text-text-primary tracking-tight">{{ totalCases() }}</strong>
         </div>
 
         <!-- Open -->
         <div role="listitem"
-            class="group bg-surface rounded-xl border border-border p-5
-                   hover:shadow-md hover:border-info/20 transition-all duration-200">
-            <div class="flex items-center justify-between mb-3">
-                <span class="text-sm font-medium text-text-secondary">Casos abiertos</span>
-                <div class="w-9 h-9 rounded-lg bg-info-bg flex items-center justify-center
-                           group-hover:bg-info/15 transition-colors duration-200">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-[18px] h-[18px] text-info"
+            class="stat-bar-blue group bg-surface rounded-xl border border-border p-5
+                   hover:shadow-md hover:border-info/25 transition-all duration-200">
+            <div class="flex items-start justify-between mb-4">
+                <div>
+                    <p class="text-xs font-semibold text-text-muted uppercase tracking-wide">Abiertos</p>
+                    <p class="text-sm text-text-secondary mt-0.5">En seguimiento</p>
+                </div>
+                <div class="w-8 h-8 rounded-lg bg-info-bg flex items-center justify-center shrink-0
+                            group-hover:bg-info/15 transition-colors duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-[15px] h-[15px] text-info"
                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <circle cx="12" cy="12" r="10" />
@@ -61,18 +69,21 @@
                     </svg>
                 </div>
             </div>
-            <strong class="text-2xl font-bold text-info">{{ openCases() }}</strong>
+            <strong class="text-3xl font-extrabold text-info tracking-tight">{{ openCases() }}</strong>
         </div>
 
         <!-- Closed -->
         <div role="listitem"
-            class="group bg-surface rounded-xl border border-border p-5
-                   hover:shadow-md hover:border-success/20 transition-all duration-200">
-            <div class="flex items-center justify-between mb-3">
-                <span class="text-sm font-medium text-text-secondary">Casos cerrados</span>
-                <div class="w-9 h-9 rounded-lg bg-success-bg flex items-center justify-center
-                           group-hover:bg-success/15 transition-colors duration-200">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-[18px] h-[18px] text-success"
+            class="stat-bar-green group bg-surface rounded-xl border border-border p-5
+                   hover:shadow-md hover:border-success/25 transition-all duration-200">
+            <div class="flex items-start justify-between mb-4">
+                <div>
+                    <p class="text-xs font-semibold text-text-muted uppercase tracking-wide">Cerrados</p>
+                    <p class="text-sm text-text-secondary mt-0.5">Casos resueltos</p>
+                </div>
+                <div class="w-8 h-8 rounded-lg bg-success-bg flex items-center justify-center shrink-0
+                            group-hover:bg-success/15 transition-colors duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-[15px] h-[15px] text-success"
                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
@@ -80,18 +91,21 @@
                     </svg>
                 </div>
             </div>
-            <strong class="text-2xl font-bold text-success">{{ closedCases() }}</strong>
+            <strong class="text-3xl font-extrabold text-success tracking-tight">{{ closedCases() }}</strong>
         </div>
 
         <!-- High Priority -->
         <div role="listitem"
-            class="group bg-surface rounded-xl border border-border p-5
-                   hover:shadow-md hover:border-warning/20 transition-all duration-200">
-            <div class="flex items-center justify-between mb-3">
-                <span class="text-sm font-medium text-text-secondary">Alta prioridad</span>
-                <div class="w-9 h-9 rounded-lg bg-warning-bg flex items-center justify-center
-                           group-hover:bg-warning/15 transition-colors duration-200">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-[18px] h-[18px] text-warning"
+            class="stat-bar-amber group bg-surface rounded-xl border border-border p-5
+                   hover:shadow-md hover:border-warning/25 transition-all duration-200">
+            <div class="flex items-start justify-between mb-4">
+                <div>
+                    <p class="text-xs font-semibold text-text-muted uppercase tracking-wide">Urgentes</p>
+                    <p class="text-sm text-text-secondary mt-0.5">Alta prioridad</p>
+                </div>
+                <div class="w-8 h-8 rounded-lg bg-warning-bg flex items-center justify-center shrink-0
+                            group-hover:bg-warning/15 transition-colors duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-[15px] h-[15px] text-warning"
                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path
@@ -101,68 +115,81 @@
                     </svg>
                 </div>
             </div>
-            <strong class="text-2xl font-bold text-warning">{{ highPriorityCases() }}</strong>
+            <strong class="text-3xl font-extrabold text-warning tracking-tight">{{ highPriorityCases() }}</strong>
         </div>
 
     </div>
 
     <!-- Recent Cases Table -->
     <div class="bg-surface rounded-xl border border-border shadow-sm overflow-hidden">
-        <div class="px-5 py-4 border-b border-border">
-            <h3 class="text-base font-semibold text-text-primary flex items-center gap-2">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-[18px] h-[18px] text-text-muted"
-                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10" />
-                    <polyline points="12 6 12 12 16 14" />
-                </svg>
+        <!-- Table header -->
+        <div class="px-5 py-4 flex items-center justify-between border-b border-border">
+            <h3 class="text-sm font-semibold text-text-primary flex items-center gap-2">
+                <div class="w-6 h-6 rounded-md bg-accent/10 flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-[13px] h-[13px] text-accent"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                </div>
                 Casos recientes
             </h3>
+            <a routerLink="/cases" class="text-xs font-medium text-accent hover:text-accent-hover no-underline transition-colors duration-150">
+                Ver todos →
+            </a>
         </div>
 
         <div class="overflow-x-auto">
             <table class="w-full" role="table">
                 <thead>
-                    <tr class="bg-slate-50/50">
+                    <tr class="bg-surface-alt border-b border-border">
                         <th scope="col"
-                            class="text-left text-xs font-semibold text-text-secondary uppercase tracking-wider px-5 py-3">
+                            class="text-left text-[11px] font-semibold text-text-muted uppercase tracking-wider px-5 py-3">
                             Número</th>
                         <th scope="col"
-                            class="text-left text-xs font-semibold text-text-secondary uppercase tracking-wider px-5 py-3">
+                            class="text-left text-[11px] font-semibold text-text-muted uppercase tracking-wider px-5 py-3">
                             Título</th>
                         <th scope="col"
-                            class="text-left text-xs font-semibold text-text-secondary uppercase tracking-wider px-5 py-3">
+                            class="text-left text-[11px] font-semibold text-text-muted uppercase tracking-wider px-5 py-3">
                             Prioridad</th>
                         <th scope="col"
-                            class="text-left text-xs font-semibold text-text-secondary uppercase tracking-wider px-5 py-3">
+                            class="text-left text-[11px] font-semibold text-text-muted uppercase tracking-wider px-5 py-3">
                             Estado</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-border">
                     @for (item of recentCases(); track item.id) {
-                    <tr class="hover:bg-accent/5 transition-colors duration-150">
+                    <tr class="hover:bg-accent/[0.03] transition-colors duration-150 group">
                         <td class="px-5 py-3.5">
                             <a [routerLink]="['/cases', item.id]"
                                 class="text-sm font-semibold text-accent hover:text-accent-hover no-underline hover:underline transition-colors duration-150">
                                 {{ item.caseNumber }}
                             </a>
                         </td>
-                        <td class="px-5 py-3.5 text-sm text-text-primary">{{ item.title }}</td>
+                        <td class="px-5 py-3.5 text-sm text-text-primary max-w-[200px] truncate">{{ item.title }}</td>
                         <td class="px-5 py-3.5">
-                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold"
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold"
                                 [class]="item.priorityId === 4 ? 'bg-error-bg text-error' :
                                          item.priorityId === 3 ? 'bg-warning-bg text-warning' :
                                          item.priorityId === 2 ? 'bg-info-bg text-info' :
-                                         'bg-slate-100 text-text-secondary'">
+                                         'bg-surface-alt text-text-secondary'">
+                                <span class="w-1.5 h-1.5 rounded-full"
+                                    [class]="item.priorityId === 4 ? 'bg-error' :
+                                             item.priorityId === 3 ? 'bg-warning' :
+                                             item.priorityId === 2 ? 'bg-info' : 'bg-text-muted'" aria-hidden="true"></span>
                                 {{ item.priorityId === 4 ? 'Urgente' : item.priorityId === 3 ? 'Alta' :
                                 item.priorityId === 2 ? 'Media' : 'Baja' }}
                             </span>
                         </td>
                         <td class="px-5 py-3.5">
-                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold"
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold"
                                 [class]="item.statusId >= 5 ? 'bg-success-bg text-success' :
                                          item.statusId >= 3 ? 'bg-warning-bg text-warning' :
                                          'bg-info-bg text-info'">
+                                <span class="w-1.5 h-1.5 rounded-full"
+                                    [class]="item.statusId >= 5 ? 'bg-success' :
+                                             item.statusId >= 3 ? 'bg-warning' : 'bg-info'" aria-hidden="true"></span>
                                 {{ item.statusId >= 6 ? 'Cerrado' : item.statusId >= 5 ? 'Resuelto' :
                                 item.statusId >= 3 ? 'En Proceso' : item.statusId >= 2 ? 'Asignado' : 'Registrado' }}
                             </span>

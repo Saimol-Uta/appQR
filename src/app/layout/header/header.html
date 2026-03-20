@@ -1,41 +1,43 @@
-<!-- Header: Top bar with title, user info & actions -->
+<!-- Header: Top bar with page title, user info & actions -->
 <header role="banner"
-    class="bg-surface/80 backdrop-blur-sm border-b border-border px-4 sm:px-6 py-3 flex items-center justify-between min-h-[56px] sticky top-0 z-10">
+    class="bg-surface/90 backdrop-blur-sm border-b border-border px-4 sm:px-6 py-0 flex items-center justify-between min-h-[56px] sticky top-0 z-10">
 
     <div class="flex items-center gap-3">
-        <h1 class="text-base font-semibold text-text-primary truncate">
+        <!-- App title -->
+        <h1 class="text-sm font-semibold text-text-primary tracking-tight truncate">
             Sistema de Quejas y Reclamos
         </h1>
+        <!-- Separator dot -->
+        <div class="hidden sm:block w-1 h-1 rounded-full bg-border-strong" aria-hidden="true"></div>
+        <!-- Subtitle -->
+        <span class="hidden sm:inline text-xs text-text-muted font-medium">Concesionario</span>
     </div>
 
-    <div class="flex items-center gap-3">
+    <div class="flex items-center gap-2.5">
         <!-- User info -->
-        <div class="hidden sm:flex items-center gap-2.5 mr-1">
-            <div
-                class="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center ring-1 ring-accent/20">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-accent" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    aria-hidden="true">
-                    <circle cx="12" cy="7" r="4" />
-                    <path d="M5.5 21a8.38 8.38 0 0 1 13 0" />
-                </svg>
+        <div class="hidden sm:flex items-center gap-2.5">
+            <!-- Initials badge -->
+            <div class="w-8 h-8 rounded-full bg-accent/15 ring-1 ring-accent/25 flex items-center justify-center shrink-0">
+                <span class="text-xs font-bold text-accent leading-none select-none">AD</span>
             </div>
-            <span class="text-sm text-text-secondary font-medium">Administrador</span>
+            <div class="leading-none">
+                <p class="text-xs font-semibold text-text-primary">Administrador</p>
+                <p class="text-[10px] text-text-muted mt-0.5">admin&#64;sistema.ec</p>
+            </div>
         </div>
 
         <!-- Divider -->
-        <div class="hidden sm:block w-px h-6 bg-border" aria-hidden="true"></div>
+        <div class="hidden sm:block w-px h-6 bg-border mx-1" aria-hidden="true"></div>
 
         <!-- Logout button -->
         <button (click)="logout()"
-            class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium
                text-text-secondary hover:text-error hover:bg-error-bg
-               border border-transparent hover:border-error/20
-               transition-all duration-200 cursor-pointer min-h-[44px]
-               focus:outline-none focus:ring-2 focus:ring-error/50 focus:ring-offset-1"
+               border border-transparent hover:border-error/15
+               transition-all duration-200 cursor-pointer min-h-[36px]
+               focus:outline-none focus:ring-2 focus:ring-error/40 focus:ring-offset-1"
             aria-label="Cerrar sesión">
-            <!-- Logout icon -->
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none"
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                 aria-hidden="true">
                 <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
