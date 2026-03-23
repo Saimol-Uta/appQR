@@ -60,62 +60,25 @@
         </div>
     </div>
 
-    <div class="bg-surface rounded-xl border border-border shadow-sm overflow-hidden">
-        <div class="overflow-x-auto">
-            <table class="w-full" role="table" aria-label="Tabla de vehiculos">
-                <thead>
-                    <tr class="bg-surface-alt border-b border-border">
-                        <th scope="col"
-                            class="text-left text-[11px] font-semibold text-text-muted uppercase tracking-wider px-5 py-3.5">
-                            Placa</th>
-                        <th scope="col"
-                            class="text-left text-[11px] font-semibold text-text-muted uppercase tracking-wider px-5 py-3.5">
-                            Marca y modelo</th>
-                        <th scope="col"
-                            class="text-left text-[11px] font-semibold text-text-muted uppercase tracking-wider px-5 py-3.5">
-                            Cliente</th>
-                        <th scope="col"
-                            class="text-left text-[11px] font-semibold text-text-muted uppercase tracking-wider px-5 py-3.5">
-                            Estado cliente</th>
-                        <th scope="col"
-                            class="text-left text-[11px] font-semibold text-text-muted uppercase tracking-wider px-5 py-3.5">
-                            Anio</th>
-                        <th scope="col"
-                            class="text-left text-[11px] font-semibold text-text-muted uppercase tracking-wider px-5 py-3.5">
-                            Kilometraje</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-border">
-                    @for (vehicle of filteredVehicles(); track vehicle.id) {
-                    <tr class="hover:bg-accent/3 transition-colors duration-150">
-                        <td class="px-5 py-3.5 text-sm text-text-primary font-semibold font-mono tracking-wide">
-                            {{ vehicle.plate }}
-                        </td>
-                        <td class="px-5 py-3.5">
-                            <p class="text-sm font-semibold text-text-primary">{{ vehicle.brand }} {{ vehicle.model }}
-                            </p>
-                            <p class="text-xs text-text-muted">VIN: {{ vehicle.vin || 'N/A' }}</p>
-                        </td>
-                        <td class="px-5 py-3.5 text-sm text-text-secondary">
-                            {{ getClientName(vehicle.clientId) }}
-                        </td>
-                        <td class="px-5 py-3.5">
-                            <span
-                                [class]="'inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold ' + getClientStatusClass(getClientStatus(vehicle.clientId))">
-                                {{ getClientStatusLabel(getClientStatus(vehicle.clientId)) }}
-                            </span>
-                        </td>
-                        <td class="px-5 py-3.5 text-sm text-text-secondary">
-                            {{ vehicle.year }}
-                        </td>
-                        <td class="px-5 py-3.5 text-sm text-text-secondary">
-                            {{ vehicle.mileage ?? 'N/A' }}
-                        </td>
-                    </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
-    </div>
+    <app-table
+        [ariaLabel]="'Tabla de vehiculos'"
+        [emptyMessage]="'No se encontraron vehiculos para los filtros seleccionados.'"
+        [rows]="filteredVehicles()"
+        [columns]="tableColumns()"
+        [actions]="tableActions"
+        [trackBy]="trackVehicleById">
+    </app-table>
+
+    <ng-template #brandModelTemplate let-row>
+        <p class="text-sm font-semibold text-text-primary">{{ row.brand }} {{ row.model }}</p>
+        <p class="text-xs text-text-muted">VIN: {{ row.vin || 'N/A' }}</p>
+    </ng-template>
+
+    <ng-template #clientStatusTemplate let-row>
+        <span
+            [class]="'inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ' + getClientStatusClass(getClientStatus(row.clientId))">
+            {{ getClientStatusLabel(getClientStatus(row.clientId)) }}
+        </span>
+    </ng-template>
 
 </section>

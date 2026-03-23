@@ -1,12 +1,14 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, TemplateRef, computed, inject, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { MockDbService } from '../../../core/services/mock-db.service';
 import { ClientStatus } from '../../../core/interfaces/client.interface';
+import { Vehicle } from '../../../core/interfaces/vehicle.interface';
+import { TableAction, TableCellContext, TableColumn, TableComponent } from '../../../shared/ui/table/table';
 
 @Component({
     selector: 'app-vehicles-list',
-    imports: [RouterLink, FormsModule],
+    imports: [RouterLink, FormsModule, TableComponent],
     templateUrl: './vehicles-list.html',
     styleUrl: './vehicles-list.css',
 })
@@ -18,6 +20,9 @@ export class VehiclesList {
 
     search = signal('');
     clientFilter = signal('');
+
+    readonly brandModelTemplate = viewChild<TemplateRef<TableCellContext<Vehicle>>>('brandModelTemplate');
+    readonly clientStatusTemplate = viewChild<TemplateRef<TableCellContext<Vehicle>>>('clientStatusTemplate');
 
     filteredVehicles = computed(() => {
         const searchTerm = this.search().toLowerCase().trim();
@@ -50,6 +55,55 @@ export class VehiclesList {
             return haystack.some(value => value.includes(searchTerm));
         });
     });
+
+    readonly tableColumns = computed<readonly TableColumn<Vehicle>[]>(() => [
+        {
+            id: 'plate',
+            header: 'Placa',
+            field: 'plate',
+            cellClass: 'text-sm font-semibold font-mono tracking-wide text-text-primary',
+        },
+        {
+            id: 'brandModel',
+            header: 'Marca y modelo',
+            template: this.brandModelTemplate() ?? null,
+        },
+        {
+            id: 'client',
+            header: 'Cliente',
+            value: (row) => this.getClientName(row.clientId),
+            cellClass: 'text-sm text-text-secondary',
+        },
+        {
+            id: 'clientStatus',
+            header: 'Estado cliente',
+            template: this.clientStatusTemplate() ?? null,
+        },
+        {
+            id: 'year',
+            header: 'Anio',
+            field: 'year',
+            cellClass: 'text-sm text-text-secondary',
+        },
+        {
+            id: 'mileage',
+            header: 'Kilometraje',
+            value: (row) => row.mileage ?? 'N/A',
+            cellClass: 'text-sm text-text-secondary',
+        },
+    ]);
+
+    readonly tableActions: readonly TableAction<Vehicle>[] = [
+        {
+            id: 'edit',
+            label: 'Editar',
+            icon: 'edit',
+            routerLink: (row) => ['/vehicles', row.id, 'edit'],
+            ariaLabel: (row) => `Editar vehiculo ${row.plate}`,
+        },
+    ];
+
+    readonly trackVehicleById = (_index: number, row: Vehicle): number => row.id;
 
     getClientName(clientId: number): string {
         return this.clients().find(client => client.id === clientId)?.fullName ?? 'Cliente no encontrado';
