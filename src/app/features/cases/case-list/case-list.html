@@ -91,29 +91,4 @@
         [rows]="filteredCases()" [columns]="tableColumns()" [trackBy]="trackCaseById" [actions]="tableActions">
     </app-table>
 
-    <ng-template #priorityCellTemplate let-row>
-        <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold" [class]="row.priorityId === 4 ? 'bg-error-bg text-error' :
-                     row.priorityId === 3 ? 'bg-warning-bg text-warning' :
-                     row.priorityId === 2 ? 'bg-info-bg text-info' :
-                     'bg-surface-alt text-text-secondary'">
-            <span class="h-1.5 w-1.5 shrink-0 rounded-full" [class]="row.priorityId === 4 ? 'bg-error' :
-                         row.priorityId === 3 ? 'bg-warning' :
-                         row.priorityId === 2 ? 'bg-info' : 'bg-text-muted'" aria-hidden="true">
-            </span>
-            {{ priorityLabel(row.priorityId) }}
-        </span>
-    </ng-template>
-
-    <ng-template #statusCellTemplate let-row>
-        <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold" [class]="row.statusId >= 5 ? 'bg-success-bg text-success' :
-                     row.statusId >= 3 ? 'bg-warning-bg text-warning' :
-                     'bg-info-bg text-info'">
-            <span class="h-1.5 w-1.5 shrink-0 rounded-full" [class]="row.statusId >= 5 ? 'bg-success' :
-                         row.statusId >= 3 ? 'bg-warning' :
-                         'bg-info'" aria-hidden="true">
-            </span>
-            {{ statusLabel(row.statusId) }}
-        </span>
-    </ng-template>
-
 </section>

@@ -74,11 +74,4 @@
         <p class="text-xs text-text-muted">VIN: {{ row.vin || 'N/A' }}</p>
     </ng-template>
 
-    <ng-template #clientStatusTemplate let-row>
-        <span
-            [class]="'inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ' + getClientStatusClass(getClientStatus(row.clientId))">
-            {{ getClientStatusLabel(getClientStatus(row.clientId)) }}
-        </span>
-    </ng-template>
-
 </section>

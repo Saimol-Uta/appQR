@@ -34,6 +34,24 @@
                         @if (column.template) {
                         <ng-container
                             *ngTemplateOutlet="column.template; context: buildCellContext(column, row)"></ng-container>
+                        } @else if (hasIdentificationRenderer(column)) {
+                        <div [class]="resolveIdentificationWrapperClass(column)">
+                            <span [class]="resolveIdentificationTypeClass(column)">
+                                {{ resolveIdentificationType(column, row) }}
+                            </span>
+                            <span [class]="resolveIdentificationValueClass(column)">
+                                {{ resolveIdentificationValue(column, row) }}
+                            </span>
+                        </div>
+                        } @else if (hasBadgeRenderer(column)) {
+                        <span [class]="resolveBadgeClass(column, row)">
+                            {{ resolveBadgeText(column, row) }}
+                        </span>
+                        } @else if (hasDotBadgeRenderer(column)) {
+                        <span [class]="resolveDotBadgeClass(column, row)">
+                            <span [class]="resolveDotClass(column, row)" aria-hidden="true"></span>
+                            {{ resolveDotBadgeText(column, row) }}
+                        </span>
                         } @else {
                         {{ resolveCellValue(column, row) }}
                         }

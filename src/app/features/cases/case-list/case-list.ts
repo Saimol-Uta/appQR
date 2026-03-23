@@ -1,10 +1,10 @@
-import { Component, TemplateRef, computed, inject, signal, viewChild } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { MockDbService } from '../../../core/services/mock-db.service';
 import { RouterLink } from "@angular/router";
 import { FormsModule } from '@angular/forms';
-import { getPriorityClass, getPriorityLabel, getStatusLabel, getStatusVariant } from '../utils/case-ui.utils';
+import { getPriorityLabel, getStatusLabel } from '../utils/case-ui.utils';
 import { ComplaintCase } from '../../../core/interfaces/case.interface';
-import { TableAction, TableCellContext, TableColumn, TableComponent } from '../../../shared/ui/table/table';
+import { TableAction, TableColumn, TableComponent } from '../../../shared/ui/table/table';
 
 @Component({
     selector: 'app-case-list',
@@ -16,12 +16,7 @@ export class CaseList {
     db = inject(MockDbService);
 
     statusLabel = getStatusLabel
-    statusVariant = getStatusVariant
     priorityLabel = getPriorityLabel
-    priorityClass = getPriorityClass
-
-    readonly priorityCellTemplate = viewChild<TemplateRef<TableCellContext<ComplaintCase>>>('priorityCellTemplate');
-    readonly statusCellTemplate = viewChild<TemplateRef<TableCellContext<ComplaintCase>>>('statusCellTemplate');
 
     cases = this.db.cases;
     clientes = this.db.clients;
@@ -68,12 +63,33 @@ export class CaseList {
         {
             id: 'priority',
             header: 'Prioridad',
-            template: this.priorityCellTemplate() ?? null,
+            dotBadge: {
+                text: (row) => this.priorityLabel(row.priorityId),
+                className: (row) =>
+                    row.priorityId === 4 ? 'bg-error-bg text-error' :
+                    row.priorityId === 3 ? 'bg-warning-bg text-warning' :
+                    row.priorityId === 2 ? 'bg-info-bg text-info' :
+                    'bg-surface-alt text-text-secondary',
+                dotClassName: (row) =>
+                    row.priorityId === 4 ? 'bg-error' :
+                    row.priorityId === 3 ? 'bg-warning' :
+                    row.priorityId === 2 ? 'bg-info' : 'bg-text-muted',
+            },
         },
         {
             id: 'status',
             header: 'Estado',
-            template: this.statusCellTemplate() ?? null,
+            dotBadge: {
+                text: (row) => this.statusLabel(row.statusId),
+                className: (row) =>
+                    row.statusId >= 5 ? 'bg-success-bg text-success' :
+                    row.statusId >= 3 ? 'bg-warning-bg text-warning' :
+                    'bg-info-bg text-info',
+                dotClassName: (row) =>
+                    row.statusId >= 5 ? 'bg-success' :
+                    row.statusId >= 3 ? 'bg-warning' :
+                    'bg-info',
+            },
         },
     ]);
 

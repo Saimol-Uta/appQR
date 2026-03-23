@@ -22,7 +22,6 @@ export class VehiclesList {
     clientFilter = signal('');
 
     readonly brandModelTemplate = viewChild<TemplateRef<TableCellContext<Vehicle>>>('brandModelTemplate');
-    readonly clientStatusTemplate = viewChild<TemplateRef<TableCellContext<Vehicle>>>('clientStatusTemplate');
 
     filteredVehicles = computed(() => {
         const searchTerm = this.search().toLowerCase().trim();
@@ -77,7 +76,10 @@ export class VehiclesList {
         {
             id: 'clientStatus',
             header: 'Estado cliente',
-            template: this.clientStatusTemplate() ?? null,
+            badge: {
+                text: (row) => this.getClientStatusLabel(this.getClientStatus(row.clientId)),
+                className: (row) => this.getClientStatusClass(this.getClientStatus(row.clientId)),
+            },
         },
         {
             id: 'year',

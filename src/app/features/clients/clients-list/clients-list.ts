@@ -1,9 +1,9 @@
-import { Component, TemplateRef, computed, inject, signal, viewChild } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { MockDbService } from '../../../core/services/mock-db.service';
 import { Client, ClientStatus } from '../../../core/interfaces/client.interface';
-import { TableAction, TableCellContext, TableColumn, TableComponent } from '../../../shared/ui/table/table';
+import { TableAction, TableColumn, TableComponent } from '../../../shared/ui/table/table';
 
 @Component({
     selector: 'app-clients-list',
@@ -18,10 +18,6 @@ export class ClientsList {
     clientes = this.db.clients;
     search = signal('');
     statusFilter = signal('');
-
-    readonly identificationTemplate = viewChild<TemplateRef<TableCellContext<Client>>>('identificationTemplate');
-    readonly statusTemplate = viewChild<TemplateRef<TableCellContext<Client>>>('statusTemplate');
-    readonly cityTemplate = viewChild<TemplateRef<TableCellContext<Client>>>('cityTemplate');
 
     statusLabelMap: Record<ClientStatus, string> = {
         ACTIVO: 'Activo',
@@ -62,7 +58,10 @@ export class ClientsList {
         {
             id: 'identification',
             header: 'Cedula',
-            template: this.identificationTemplate() ?? null,
+            identification: {
+                typeField: 'identificationType',
+                valueField: 'identification',
+            },
         },
         {
             id: 'fullName',
@@ -91,12 +90,18 @@ export class ClientsList {
         {
             id: 'status',
             header: 'Estado',
-            template: this.statusTemplate() ?? null,
+            badge: {
+                text: (row) => this.getStatusLabel(row.status),
+                className: (row) => this.getStatusClass(row.status),
+            },
         },
         {
             id: 'city',
             header: 'Ciudad',
-            template: this.cityTemplate() ?? null,
+            badge: {
+                text: (row) => row.city || 'N/A',
+                className: () => 'bg-info-bg text-info',
+            },
         },
     ]);
 
