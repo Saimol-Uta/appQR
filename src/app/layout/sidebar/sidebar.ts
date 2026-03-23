@@ -3,6 +3,9 @@ import { RouterLink } from '@angular/router';
 import { MenuItem } from '../../core/interfaces/menu.interface';
 import { AuthService } from '../../core/services/auth.service';
 
+
+
+
 @Component({
     selector: 'app-sidebar',
     imports: [RouterLink],
@@ -22,17 +25,18 @@ export class Sidebar {
         {
             label: 'Quejas y Reclamos',
             route: '/cases',
-            roles: ['ADMIN', 'SUPERVISOR', 'ASESOR', 'RECEPCION']
-        },
-        {
-            label: 'Nuevo caso',
-            route: '/cases/create',
-            roles: ['ADMIN', 'SUPERVISOR', 'RECEPCION']
+            roles: ['SUPERVISOR', 'ADMIN', 'ASESOR', 'RECEPCION']
         },
         {
             label: 'Clientes',
             route: '/clients',
-            roles: ['ADMIN', 'SUPERVISOR', 'ASESOR', 'RECEPCION']
+            roles: ['ADMIN', 'RECEPCION']
+        },
+
+        {
+            label: 'Vehículos',
+            route: '/vehicles',
+            roles: ['ADMIN', 'RECEPCION']
         },
         {
             label: 'Reportes',
@@ -40,10 +44,10 @@ export class Sidebar {
             roles: ['SUPERVISOR', 'ADMIN', 'GERENCIA']
         }
     ];
+    visibleMenu = computed(() =>
+        this.menu.filter(item => this.auth.hasRole(item.roles))
+    )
 
-    visibleMenu = computed(() => {
-        // const userRoles = this.auth.user?.roles || [];
-        // return this.menu.filter(item => item.roles.some(role => userRoles.includes(role)));
-    });
+    currentUser = this.auth.user;
 
-}
+}       

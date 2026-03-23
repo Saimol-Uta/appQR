@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { Client } from '../../../core/interfaces/client.interface';
+import { Client, ClientStatus } from '../../../core/interfaces/client.interface';
 import { MockDbService } from '../../../core/services/mock-db.service';
 
 @Component({
@@ -15,6 +15,7 @@ export class ClientsCreat {
     private router = inject(Router);
 
     identificationType: Client['identificationType'] = 'CEDULA';
+    status: ClientStatus = 'ACTIVO';
     identification = '';
     firstName = '';
     lastName = '';
@@ -24,10 +25,6 @@ export class ClientsCreat {
     address = '';
     city = '';
     notes = '';
-
-    get fullName(): string {
-        return `${this.firstName} ${this.lastName}`.trim();
-    }
 
     get canSave(): boolean {
         return Boolean(
@@ -43,23 +40,20 @@ export class ClientsCreat {
             return;
         }
 
-        const newClient: Client = {
-            id: Date.now(),
+        this.db.createClient({
+            status: this.status,
             identificationType: this.identificationType,
             identification: this.identification.trim(),
             firstName: this.firstName.trim(),
             lastName: this.lastName.trim(),
-            fullName: this.fullName,
             email: this.email.trim(),
             phone: this.phone.trim(),
             mobile: this.mobile.trim() || undefined,
             address: this.address.trim() || undefined,
             city: this.city.trim() || undefined,
             notes: this.notes.trim() || undefined,
-            createdAt: new Date().toISOString(),
-        };
+        });
 
-        this.db.clients.update(clients => [...clients, newClient]);
         this.router.navigate(['/clients']);
     }
 }

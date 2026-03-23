@@ -9,6 +9,11 @@ import { CaseDetail } from './features/cases/case-detail/case-detail';
 import { ClientsList } from './features/clients/clients-list/clients-list';
 import { ClientsCreat } from './features/clients/clients-creat/clients-creat';
 import { ClientsDetail } from './features/clients/clients-detail/clients-detail';
+import { VehiclesList } from './features/vehicles/vehicles-list/vehicles-list';
+import { VehiclesCreate } from './features/vehicles/vehicles-create/vehicles-create';
+import { ClientsForm } from './features/clients/clients-form/clients-form';
+import { VehiclesForm } from './features/vehicles/vehicles-form/vehicles-form';
+import { CaseForm } from './features/cases/case-form/case-form';
 
 export const routes: Routes = [
     {
@@ -46,6 +51,10 @@ export const routes: Routes = [
                 component: CaseDetail
             },
             {
+                path: 'cases/:id/edit',
+                component: CaseForm
+            },
+            {
                 path: 'clients',
                 component: ClientsList
             },
@@ -56,7 +65,24 @@ export const routes: Routes = [
             {
                 path: 'clients/:id',
                 component: ClientsDetail
-            }
+            },
+            {
+                path: 'clients/:id/edit',
+                component: ClientsForm
+            },
+            {
+                path: 'vehicles',
+                component: VehiclesList
+            },
+            {
+                path: 'vehicles/create',
+                component: VehiclesCreate
+            },
+            {
+                path: 'vehicles/:id/edit',
+                component: VehiclesForm
+            },
+
 
         ]
     },

@@ -10,7 +10,9 @@ export const VEHICLES: Vehicle[] = [
         year: 2024,
         color: 'Blanco',
         mileage: 15000,
-        clientId: 1
+        clientId: 1,
+        createdAt: '2026-03-05T09:45:00',
+        createdBy: 1
     },
     {
         id: 2,
@@ -21,6 +23,8 @@ export const VEHICLES: Vehicle[] = [
         year: 2023,
         color: 'Gris',
         mileage: 22000,
-        clientId: 2
+        clientId: 2,
+        createdAt: '2026-03-06T11:10:00',
+        createdBy: 2
     }
 ];

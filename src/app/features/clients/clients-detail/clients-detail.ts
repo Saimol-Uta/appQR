@@ -2,7 +2,7 @@ import { Component, effect, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { CommonModule, DatePipe } from '@angular/common';
 import { MockDbService } from '../../../core/services/mock-db.service';
-import { Client } from '../../../core/interfaces/client.interface';
+import { Client, ClientStatus } from '../../../core/interfaces/client.interface';
 
 @Component({
     selector: 'app-clients-detail',
@@ -42,5 +42,33 @@ export class ClientsDetail {
         if (!c) return '';
         const parts = `${c.firstName} ${c.lastName}`.trim().split(' ');
         return parts.map(p => p.charAt(0).toUpperCase()).slice(0, 2).join('');
+    }
+
+    getCreatedByName(createdBy: number): string {
+        return this.db.users().find(user => user.id === createdBy)?.fullName ?? `Usuario #${createdBy}`;
+    }
+
+    getStatusLabel(status: ClientStatus): string {
+        if (status === 'ACTIVO') {
+            return 'Activo';
+        }
+
+        if (status === 'INACTIVO') {
+            return 'Inactivo';
+        }
+
+        return 'Suspendido';
+    }
+
+    getStatusClass(status: ClientStatus): string {
+        if (status === 'ACTIVO') {
+            return 'bg-success-bg text-success';
+        }
+
+        if (status === 'INACTIVO') {
+            return 'bg-warning-bg text-warning';
+        }
+
+        return 'bg-error-bg text-error';
     }
 }

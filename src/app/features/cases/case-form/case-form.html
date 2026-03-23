@@ -1,0 +1,185 @@
+<section class="case-form-page">
+  <div class="page-header">
+    <div>
+      <h2>
+        @if (isEditMode) {
+          Editar caso
+        } @else {
+          Nuevo caso
+        }
+      </h2>
+      <p>Gestión de quejas y reclamos del concesionario</p>
+    </div>
+
+    <a routerLink="/cases" class="btn-secondary">Volver</a>
+  </div>
+
+  <form class="form-grid" [formGroup]="form" (ngSubmit)="save()">
+
+    <div class="panel">
+      <h3>Información general</h3>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>Tipo de caso</label>
+          <select formControlName="kind">
+            <option value="QUEJA">Queja</option>
+            <option value="RECLAMO">Reclamo</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Estado</label>
+          <select formControlName="statusId">
+            @for (item of statuses; track item.id) {
+              <option [value]="item.id">{{ item.name }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Título</label>
+        <input type="text" formControlName="title" />
+        @if (form.controls.title.touched && form.controls.title.invalid) {
+          <small class="error">Ingrese un título válido.</small>
+        }
+      </div>
+
+      <div class="field">
+        <label>Descripción</label>
+        <textarea formControlName="description"></textarea>
+        @if (form.controls.description.touched && form.controls.description.invalid) {
+          <small class="error">Ingrese una descripción de al menos 10 caracteres.</small>
+        }
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Cliente y vehículo</h3>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>Cliente</label>
+          <select formControlName="clientId">
+            <option [ngValue]="0">Seleccione</option>
+            @for (client of clients(); track client.id) {
+              <option [ngValue]="client.id">{{ client.fullName }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Vehículo</label>
+          <select formControlName="vehicleId">
+            <option [ngValue]="null">Seleccione</option>
+            @for (vehicle of vehiclesByClient; track vehicle.id) {
+              <option [ngValue]="vehicle.id">
+                {{ vehicle.plate }} - {{ vehicle.brand }} {{ vehicle.model }}
+              </option>
+            }
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Clasificación</h3>
+
+      <div class="grid-3">
+        <div class="field">
+          <label>Sucursal</label>
+          <input type="number" formControlName="branchId" />
+        </div>
+
+        <div class="field">
+          <label>Canal</label>
+          <select formControlName="channelId">
+            @for (item of channels; track item.id) {
+              <option [value]="item.id">{{ item.name }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Motivo</label>
+          <select formControlName="reasonId">
+            @for (item of reasons; track item.id) {
+              <option [value]="item.id">{{ item.name }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Prioridad</label>
+          <select formControlName="priorityId">
+            @for (item of priorities; track item.id) {
+              <option [value]="item.id">{{ item.name }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Área responsable</label>
+          <select formControlName="areaId">
+            <option [ngValue]="null">Seleccione</option>
+            @for (item of areas; track item.id) {
+              <option [ngValue]="item.id">{{ item.name }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Responsable asignado</label>
+          <select formControlName="assignedUserId">
+            <option [ngValue]="null">Seleccione</option>
+            @for (item of users(); track item.id) {
+              <option [ngValue]="item.id">{{ item.fullName }} - {{ item.role }}</option>
+            }
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Fechas y observaciones</h3>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>Fecha del incidente</label>
+          <input type="date" formControlName="incidentDate" />
+        </div>
+
+        <div class="field">
+          <label>Fecha límite</label>
+          <input type="date" formControlName="dueDate" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Respuesta al cliente</label>
+        <textarea formControlName="customerResponse"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Notas internas</label>
+        <textarea formControlName="internalNotes"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Resumen de solución</label>
+        <textarea formControlName="solutionSummary"></textarea>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn-primary">
+        @if (isEditMode) {
+          Actualizar caso
+        } @else {
+          Registrar caso
+        }
+      </button>
+    </div>
+  </form>
+</section>
