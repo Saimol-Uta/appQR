@@ -1,0 +1,103 @@
+<div class="overflow-hidden rounded-xl border border-border bg-surface shadow-sm">
+    <div class="overflow-x-auto">
+        <table class="w-full" role="table" [attr.aria-label]="ariaLabel()">
+            <thead>
+                <tr class="border-b border-border bg-surface-alt">
+                    @for (column of columns(); track column.id) {
+                    <th scope="col" [class]="resolveHeaderClass(column)">
+                        {{ column.header }}
+                    </th>
+                    }
+
+                    @if (hasActionsColumn()) {
+                    <th scope="col"
+                        class="px-5 py-3.5 text-left text-[11px] font-semibold uppercase tracking-wider text-text-muted">
+                        {{ actionsHeader() }}
+                    </th>
+                    }
+                </tr>
+            </thead>
+
+            <tbody class="divide-y divide-border">
+                @if (rows().length === 0) {
+                <tr>
+                    <td [attr.colspan]="columns().length + (hasActionsColumn() ? 1 : 0)"
+                        class="px-5 py-8 text-center text-sm text-text-muted">
+                        {{ emptyMessage() }}
+                    </td>
+                </tr>
+                } @else {
+                @for (row of rows(); track resolveTrackBy($index, row)) {
+                <tr class="transition-colors duration-150 hover:bg-accent/3">
+                    @for (column of columns(); track column.id) {
+                    <td [class]="resolveCellClass(column)">
+                        @if (column.template) {
+                        <ng-container
+                            *ngTemplateOutlet="column.template; context: buildCellContext(column, row)"></ng-container>
+                        } @else {
+                        {{ resolveCellValue(column, row) }}
+                        }
+                    </td>
+                    }
+
+                    @if (actionsTemplate(); as rowActionsTemplate) {
+                    <td class="px-5 py-3.5">
+                        <ng-container
+                            *ngTemplateOutlet="rowActionsTemplate; context: buildRowContext(row)"></ng-container>
+                    </td>
+                    } @else if (actions().length > 0) {
+                    <td class="px-5 py-3.5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            @for (action of actions(); track action.id) {
+                            @if (resolveActionLink(action, row); as link) {
+                            <a [routerLink]="link" [attr.aria-label]="resolveActionAriaLabel(action, row)"
+                                [class]="resolveActionClass(action)">
+                                @if (action.icon === 'view') {
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>
+                                } @else if (action.icon === 'edit') {
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4z" />
+                                </svg>
+                                }
+                                {{ action.label }}
+                            </a>
+                            } @else {
+                            <button type="button" [attr.aria-label]="resolveActionAriaLabel(action, row)"
+                                [class]="resolveActionClass(action)" (click)="runAction(action, row)">
+                                @if (action.icon === 'view') {
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>
+                                } @else if (action.icon === 'edit') {
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4z" />
+                                </svg>
+                                }
+                                {{ action.label }}
+                            </button>
+                            }
+                            }
+                        </div>
+                    </td>
+                    }
+                </tr>
+                }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

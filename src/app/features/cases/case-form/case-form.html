@@ -1,185 +1,249 @@
-<section class="case-form-page">
-  <div class="page-header">
-    <div>
-      <h2>
-        @if (isEditMode) {
-          Editar caso
-        } @else {
-          Nuevo caso
-        }
-      </h2>
-      <p>Gestión de quejas y reclamos del concesionario</p>
-    </div>
-
-    <a routerLink="/cases" class="btn-secondary">Volver</a>
-  </div>
-
-  <form class="form-grid" [formGroup]="form" (ngSubmit)="save()">
-
-    <div class="panel">
-      <h3>Información general</h3>
-
-      <div class="grid-2">
-        <div class="field">
-          <label>Tipo de caso</label>
-          <select formControlName="kind">
-            <option value="QUEJA">Queja</option>
-            <option value="RECLAMO">Reclamo</option>
-          </select>
+<section class="space-y-5 animate-fade-in-up" aria-label="Formulario de caso">
+    <header class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+            <p class="mb-1 text-xs font-medium uppercase tracking-widest text-text-muted">Módulo</p>
+            <h2 class="text-2xl font-bold tracking-tight text-text-primary">
+                @if (isEditMode) {
+                Editar caso
+                } @else {
+                Nuevo caso
+                }
+            </h2>
+            <p class="mt-0.5 text-sm text-text-secondary">Gestión de quejas y reclamos del concesionario</p>
         </div>
 
-        <div class="field">
-          <label>Estado</label>
-          <select formControlName="statusId">
-            @for (item of statuses; track item.id) {
-              <option [value]="item.id">{{ item.name }}</option>
-            }
-          </select>
-        </div>
-      </div>
+        <a routerLink="/cases"
+            class="inline-flex min-h-11 items-center justify-center rounded-lg border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-text-primary no-underline transition-all duration-150 hover:bg-surface-alt focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2">
+            Volver
+        </a>
+    </header>
 
-      <div class="field">
-        <label>Título</label>
-        <input type="text" formControlName="title" />
-        @if (form.controls.title.touched && form.controls.title.invalid) {
-          <small class="error">Ingrese un título válido.</small>
-        }
-      </div>
+    <form [formGroup]="form" (ngSubmit)="save()" class="space-y-4">
+        <div class="rounded-xl border border-border bg-surface shadow-sm">
+            <div class="border-b border-border px-4 py-3 sm:px-5">
+                <h3 class="text-sm font-semibold text-text-primary">Información general</h3>
+            </div>
 
-      <div class="field">
-        <label>Descripción</label>
-        <textarea formControlName="description"></textarea>
-        @if (form.controls.description.touched && form.controls.description.invalid) {
-          <small class="error">Ingrese una descripción de al menos 10 caracteres.</small>
-        }
-      </div>
-    </div>
+            <div class="space-y-4 px-4 py-4 sm:px-5 sm:py-5">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                        <label for="case-kind"
+                            class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-text-secondary">Tipo
+                            de caso</label>
+                        <select id="case-kind" formControlName="kind"
+                            class="min-h-11 w-full rounded-lg border border-border bg-surface-alt px-3.5 py-2.5 text-sm text-text-primary transition duration-150 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-accent">
+                            <option value="QUEJA">Queja</option>
+                            <option value="RECLAMO">Reclamo</option>
+                        </select>
+                    </div>
 
-    <div class="panel">
-      <h3>Cliente y vehículo</h3>
+                    <div>
+                        <label for="case-status"
+                            class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-text-secondary">Estado</label>
+                        <select id="case-status" formControlName="statusId"
+                            class="min-h-11 w-full rounded-lg border border-border bg-surface-alt px-3.5 py-2.5 text-sm text-text-primary transition duration-150 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-accent">
+                            @for (item of statuses; track item.id) {
+                            <option [value]="item.id">{{ item.name }}</option>
+                            }
+                        </select>
+                    </div>
+                </div>
 
-      <div class="grid-2">
-        <div class="field">
-          <label>Cliente</label>
-          <select formControlName="clientId">
-            <option [ngValue]="0">Seleccione</option>
-            @for (client of clients(); track client.id) {
-              <option [ngValue]="client.id">{{ client.fullName }}</option>
-            }
-          </select>
-        </div>
+                <div>
+                    <label for="case-title"
+                        class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-text-secondary">Título</label>
+                    <input id="case-title" type="text" formControlName="title"
+                        class="min-h-11 w-full rounded-lg border border-border bg-surface-alt px-3.5 py-2.5 text-sm text-text-primary placeholder-text-muted transition duration-150 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-accent" />
+                    @if (form.controls.title.touched && form.controls.title.invalid) {
+                    <small class="mt-1.5 block text-xs text-error">Ingrese un título válido.</small>
+                    }
+                </div>
 
-        <div class="field">
-          <label>Vehículo</label>
-          <select formControlName="vehicleId">
-            <option [ngValue]="null">Seleccione</option>
-            @for (vehicle of vehiclesByClient; track vehicle.id) {
-              <option [ngValue]="vehicle.id">
-                {{ vehicle.plate }} - {{ vehicle.brand }} {{ vehicle.model }}
-              </option>
-            }
-          </select>
-        </div>
-      </div>
-    </div>
-
-    <div class="panel">
-      <h3>Clasificación</h3>
-
-      <div class="grid-3">
-        <div class="field">
-          <label>Sucursal</label>
-          <input type="number" formControlName="branchId" />
+                <div>
+                    <label for="case-description"
+                        class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-text-secondary">Descripción</label>
+                    <textarea id="case-description" formControlName="description" rows="4"
+                        class="w-full rounded-lg border border-border bg-surface-alt px-3.5 py-2.5 text-sm text-text-primary placeholder-text-muted transition duration-150 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-accent"></textarea>
+                    @if (form.controls.description.touched && form.controls.description.invalid) {
+                    <small class="mt-1.5 block text-xs text-error">Ingrese una descripción de al menos 10
+                        caracteres.</small>
+                    }
+                </div>
+            </div>
         </div>
 
-        <div class="field">
-          <label>Canal</label>
-          <select formControlName="channelId">
-            @for (item of channels; track item.id) {
-              <option [value]="item.id">{{ item.name }}</option>
-            }
-          </select>
+        <div class="rounded-xl border border-border bg-surface shadow-sm">
+            <div class="border-b border-border px-4 py-3 sm:px-5">
+                <h3 class="text-sm font-semibold text-text-primary">Cliente y vehículo</h3>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 px-4 py-4 sm:grid-cols-2 sm:px-5 sm:py-5">
+                <div>
+                    <label for="case-client"
+                        class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-text-secondary">Cliente</label>
+                    <select id="case-client" formControlName="clientId"
+                        class="min-h-11 w-full rounded-lg border border-border bg-surface-alt px-3.5 py-2.5 text-sm text-text-primary transition duration-150 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-accent">
+                        <option [ngValue]="0">Seleccione</option>
+                        @for (client of clients(); track client.id) {
+                        <option [ngValue]="client.id">{{ client.fullName }}</option>
+                        }
+                    </select>
+                </div>
+
+                <div>
+                    <label for="case-vehicle"
+                        class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-text-secondary">Vehículo</label>
+                    <select id="case-vehicle" formControlName="vehicleId"
+                        class="min-h-11 w-full rounded-lg border border-border bg-surface-alt px-3.5 py-2.5 text-sm text-text-primary transition duration-150 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-accent">
+                        <option [ngValue]="null">Seleccione</option>
+                        @for (vehicle of vehiclesByClient; track vehicle.id) {
+                        <option [ngValue]="vehicle.id">
+                            {{ vehicle.plate }} - {{ vehicle.brand }} {{ vehicle.model }}
+                        </option>
+                        }
+                    </select>
+                </div>
+            </div>
         </div>
 
-        <div class="field">
-          <label>Motivo</label>
-          <select formControlName="reasonId">
-            @for (item of reasons; track item.id) {
-              <option [value]="item.id">{{ item.name }}</option>
-            }
-          </select>
+        <div class="rounded-xl border border-border bg-surface shadow-sm">
+            <div class="border-b border-border px-4 py-3 sm:px-5">
+                <h3 class="text-sm font-semibold text-text-primary">Clasificación</h3>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 px-4 py-4 md:grid-cols-2 xl:grid-cols-3 sm:px-5 sm:py-5">
+                <div>
+                    <label for="case-branch"
+                        class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-text-secondary">Sucursal</label>
+                    <input id="case-branch" type="number" formControlName="branchId"
+                        class="min-h-11 w-full rounded-lg border border-border bg-surface-alt px-3.5 py-2.5 text-sm text-text-primary transition duration-150 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-accent" />
+                </div>
+
+                <div>
+                    <label for="case-channel"
+                        class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-text-secondary">Canal</label>
+                    <select id="case-channel" formControlName="channelId"
+                        class="min-h-11 w-full rounded-lg border border-border bg-surface-alt px-3.5 py-2.5 text-sm text-text-primary transition duration-150 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-accent">
+                        @for (item of channels; track item.id) {
+                        <option [value]="item.id">{{ item.name }}</option>
+                        }
+                    </select>
+                </div>
+
+                <div>
+                    <label for="case-reason"
+                        class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-text-secondary">Motivo</label>
+                    <select id="case-reason" formControlName="reasonId"
+                        class="min-h-11 w-full rounded-lg border border-border bg-surface-alt px-3.5 py-2.5 text-sm text-text-primary transition duration-150 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-accent">
+                        @for (item of reasons; track item.id) {
+                        <option [value]="item.id">{{ item.name }}</option>
+                        }
+                    </select>
+                </div>
+
+                <div>
+                    <label for="case-priority"
+                        class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-text-secondary">Prioridad</label>
+                    <select id="case-priority" formControlName="priorityId"
+                        class="min-h-11 w-full rounded-lg border border-border bg-surface-alt px-3.5 py-2.5 text-sm text-text-primary transition duration-150 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-accent">
+                        @for (item of priorities; track item.id) {
+                        <option [value]="item.id">{{ item.name }}</option>
+                        }
+                    </select>
+                </div>
+
+                <div>
+                    <label for="case-area"
+                        class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-text-secondary">Área
+                        responsable</label>
+                    <select id="case-area" formControlName="areaId"
+                        class="min-h-11 w-full rounded-lg border border-border bg-surface-alt px-3.5 py-2.5 text-sm text-text-primary transition duration-150 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-accent">
+                        <option [ngValue]="null">Seleccione</option>
+                        @for (item of areas; track item.id) {
+                        <option [ngValue]="item.id">{{ item.name }}</option>
+                        }
+                    </select>
+                </div>
+
+                <div>
+                    <label for="case-assigned-user"
+                        class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-text-secondary">Responsable
+                        asignado</label>
+                    <select id="case-assigned-user" formControlName="assignedUserId"
+                        class="min-h-11 w-full rounded-lg border border-border bg-surface-alt px-3.5 py-2.5 text-sm text-text-primary transition duration-150 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-accent">
+                        <option [ngValue]="null">Seleccione</option>
+                        @for (item of users(); track item.id) {
+                        <option [ngValue]="item.id">{{ item.fullName }} - {{ item.role }}</option>
+                        }
+                    </select>
+                </div>
+            </div>
         </div>
 
-        <div class="field">
-          <label>Prioridad</label>
-          <select formControlName="priorityId">
-            @for (item of priorities; track item.id) {
-              <option [value]="item.id">{{ item.name }}</option>
-            }
-          </select>
+        <div class="rounded-xl border border-border bg-surface shadow-sm">
+            <div class="border-b border-border px-4 py-3 sm:px-5">
+                <h3 class="text-sm font-semibold text-text-primary">Fechas y observaciones</h3>
+            </div>
+
+            <div class="space-y-4 px-4 py-4 sm:px-5 sm:py-5">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                        <label for="case-incident-date"
+                            class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-text-secondary">Fecha
+                            del incidente</label>
+                        <input id="case-incident-date" type="date" formControlName="incidentDate"
+                            class="min-h-11 w-full rounded-lg border border-border bg-surface-alt px-3.5 py-2.5 text-sm text-text-primary transition duration-150 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-accent" />
+                    </div>
+
+                    <div>
+                        <label for="case-due-date"
+                            class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-text-secondary">Fecha
+                            límite</label>
+                        <input id="case-due-date" type="date" formControlName="dueDate"
+                            class="min-h-11 w-full rounded-lg border border-border bg-surface-alt px-3.5 py-2.5 text-sm text-text-primary transition duration-150 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-accent" />
+                    </div>
+                </div>
+
+                <div>
+                    <label for="case-customer-response"
+                        class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-text-secondary">Respuesta
+                        al cliente</label>
+                    <textarea id="case-customer-response" formControlName="customerResponse" rows="3"
+                        class="w-full rounded-lg border border-border bg-surface-alt px-3.5 py-2.5 text-sm text-text-primary transition duration-150 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-accent"></textarea>
+                </div>
+
+                <div>
+                    <label for="case-internal-notes"
+                        class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-text-secondary">Notas
+                        internas</label>
+                    <textarea id="case-internal-notes" formControlName="internalNotes" rows="3"
+                        class="w-full rounded-lg border border-border bg-surface-alt px-3.5 py-2.5 text-sm text-text-primary transition duration-150 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-accent"></textarea>
+                </div>
+
+                <div>
+                    <label for="case-solution-summary"
+                        class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-text-secondary">Resumen
+                        de solución</label>
+                    <textarea id="case-solution-summary" formControlName="solutionSummary" rows="3"
+                        class="w-full rounded-lg border border-border bg-surface-alt px-3.5 py-2.5 text-sm text-text-primary transition duration-150 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-accent"></textarea>
+                </div>
+            </div>
         </div>
 
-        <div class="field">
-          <label>Área responsable</label>
-          <select formControlName="areaId">
-            <option [ngValue]="null">Seleccione</option>
-            @for (item of areas; track item.id) {
-              <option [ngValue]="item.id">{{ item.name }}</option>
-            }
-          </select>
+        <div class="flex flex-col-reverse gap-3 border-t border-border pt-2 sm:flex-row sm:items-center sm:justify-end">
+            <a routerLink="/cases"
+                class="inline-flex min-h-11 items-center justify-center rounded-lg border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-text-primary no-underline transition-all duration-150 hover:bg-surface-alt focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2">
+                Cancelar
+            </a>
+
+            <button type="submit"
+                class="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-accent/25 transition-all duration-200 hover:bg-accent-hover hover:shadow-lg hover:shadow-accent/35 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 active:scale-[0.99]">
+                @if (isEditMode) {
+                Actualizar caso
+                } @else {
+                Registrar caso
+                }
+            </button>
         </div>
-
-        <div class="field">
-          <label>Responsable asignado</label>
-          <select formControlName="assignedUserId">
-            <option [ngValue]="null">Seleccione</option>
-            @for (item of users(); track item.id) {
-              <option [ngValue]="item.id">{{ item.fullName }} - {{ item.role }}</option>
-            }
-          </select>
-        </div>
-      </div>
-    </div>
-
-    <div class="panel">
-      <h3>Fechas y observaciones</h3>
-
-      <div class="grid-2">
-        <div class="field">
-          <label>Fecha del incidente</label>
-          <input type="date" formControlName="incidentDate" />
-        </div>
-
-        <div class="field">
-          <label>Fecha límite</label>
-          <input type="date" formControlName="dueDate" />
-        </div>
-      </div>
-
-      <div class="field">
-        <label>Respuesta al cliente</label>
-        <textarea formControlName="customerResponse"></textarea>
-      </div>
-
-      <div class="field">
-        <label>Notas internas</label>
-        <textarea formControlName="internalNotes"></textarea>
-      </div>
-
-      <div class="field">
-        <label>Resumen de solución</label>
-        <textarea formControlName="solutionSummary"></textarea>
-      </div>
-    </div>
-
-    <div class="actions">
-      <button type="submit" class="btn-primary">
-        @if (isEditMode) {
-          Actualizar caso
-        } @else {
-          Registrar caso
-        }
-      </button>
-    </div>
-  </form>
+    </form>
 </section>

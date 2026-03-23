@@ -1,12 +1,14 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, TemplateRef, computed, inject, signal, viewChild } from '@angular/core';
 import { MockDbService } from '../../../core/services/mock-db.service';
 import { RouterLink } from "@angular/router";
 import { FormsModule } from '@angular/forms';
 import { getPriorityClass, getPriorityLabel, getStatusLabel, getStatusVariant } from '../utils/case-ui.utils';
+import { ComplaintCase } from '../../../core/interfaces/case.interface';
+import { TableAction, TableCellContext, TableColumn, TableComponent } from '../../../shared/ui/table/table';
 
 @Component({
     selector: 'app-case-list',
-    imports: [RouterLink, FormsModule],
+    imports: [RouterLink, FormsModule, TableComponent],
     templateUrl: './case-list.html',
     styleUrl: './case-list.css',
 })
@@ -17,6 +19,9 @@ export class CaseList {
     statusVariant = getStatusVariant
     priorityLabel = getPriorityLabel
     priorityClass = getPriorityClass
+
+    readonly priorityCellTemplate = viewChild<TemplateRef<TableCellContext<ComplaintCase>>>('priorityCellTemplate');
+    readonly statusCellTemplate = viewChild<TemplateRef<TableCellContext<ComplaintCase>>>('statusCellTemplate');
 
     cases = this.db.cases;
     clientes = this.db.clients;
@@ -40,6 +45,56 @@ export class CaseList {
             return matchesSearch && matchesStatus && matchesPriority;
         })
     });
+
+    readonly tableColumns = computed<readonly TableColumn<ComplaintCase>[]>(() => [
+        {
+            id: 'caseNumber',
+            header: 'Número',
+            field: 'caseNumber',
+            cellClass: 'text-sm font-bold font-mono tracking-wide text-text-primary',
+        },
+        {
+            id: 'title',
+            header: 'Título',
+            field: 'title',
+            cellClass: 'max-w-[220px] truncate text-sm text-text-primary',
+        },
+        {
+            id: 'client',
+            header: 'Cliente',
+            value: (row) => this.getClientName(row.clientId),
+            cellClass: 'text-sm text-text-secondary',
+        },
+        {
+            id: 'priority',
+            header: 'Prioridad',
+            template: this.priorityCellTemplate() ?? null,
+        },
+        {
+            id: 'status',
+            header: 'Estado',
+            template: this.statusCellTemplate() ?? null,
+        },
+    ]);
+
+    readonly trackCaseById = (_index: number, row: ComplaintCase): number => row.id;
+
+    readonly tableActions: readonly TableAction<ComplaintCase>[] = [
+        {
+            id: 'view',
+            label: 'Ver',
+            icon: 'view',
+            routerLink: (row) => ['/cases', row.id],
+            ariaLabel: (row) => `Ver detalle del caso ${row.caseNumber}`,
+        },
+        {
+            id: 'edit',
+            label: 'Editar',
+            icon: 'edit',
+            routerLink: (row) => ['/cases', row.id, 'edit'],
+            ariaLabel: (row) => `Editar caso ${row.caseNumber}`,
+        },
+    ];
 
     getClientName(clientId: number): string {
         return this.clientes().find(c => c.id === clientId)?.fullName || 'N/A';
