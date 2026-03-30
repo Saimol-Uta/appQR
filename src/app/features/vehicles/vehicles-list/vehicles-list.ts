@@ -1,10 +1,10 @@
-import { Component, TemplateRef, computed, inject, signal, viewChild } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { MockDbService } from '../../../core/services/mock-db.service';
 import { ClientStatus } from '../../../core/interfaces/client.interface';
 import { Vehicle } from '../../../core/interfaces/vehicle.interface';
-import { TableAction, TableCellContext, TableColumn, TableComponent } from '../../../shared/ui/table/table';
+import { TableAction, TableColumn, TableComponent } from '../../../shared/ui/table/table';
 
 @Component({
     selector: 'app-vehicles-list',
@@ -20,8 +20,6 @@ export class VehiclesList {
 
     search = signal('');
     clientFilter = signal('');
-
-    readonly brandModelTemplate = viewChild<TemplateRef<TableCellContext<Vehicle>>>('brandModelTemplate');
 
     filteredVehicles = computed(() => {
         const searchTerm = this.search().toLowerCase().trim();
@@ -65,7 +63,10 @@ export class VehiclesList {
         {
             id: 'brandModel',
             header: 'Marca y modelo',
-            template: this.brandModelTemplate() ?? null,
+            titleSubtitle: {
+                title: (row) => `${row.brand} ${row.model}`,
+                subtitle: (row) => `VIN: ${row.vin || 'N/A'}`,
+            },
         },
         {
             id: 'client',
@@ -97,12 +98,20 @@ export class VehiclesList {
 
     readonly tableActions: readonly TableAction<Vehicle>[] = [
         {
+            id: 'view',
+            label: 'Ver',
+            icon: 'view',
+            routerLink: (row) => ['/vehicles', row.id],
+            ariaLabel: (row) => `Ver detalle del vehiculo ${row.plate}`,
+        },
+        {
             id: 'edit',
             label: 'Editar',
             icon: 'edit',
             routerLink: (row) => ['/vehicles', row.id, 'edit'],
             ariaLabel: (row) => `Editar vehiculo ${row.plate}`,
         },
+
     ];
 
     readonly trackVehicleById = (_index: number, row: Vehicle): number => row.id;

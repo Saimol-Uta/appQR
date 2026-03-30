@@ -52,6 +52,13 @@
                             <span [class]="resolveDotClass(column, row)" aria-hidden="true"></span>
                             {{ resolveDotBadgeText(column, row) }}
                         </span>
+                        } @else if (hasTitleSubtitleRenderer(column)) {
+                        <div [class]="resolveTitleSubtitleWrapperClass(column)">
+                            <p [class]="resolveTitleClass(column)">{{ resolveTitleText(column, row) }}</p>
+                            @if (resolveSubtitleText(column, row)) {
+                            <p [class]="resolveSubtitleClass(column)">{{ resolveSubtitleText(column, row) }}</p>
+                            }
+                        </div>
                         } @else {
                         {{ resolveCellValue(column, row) }}
                         }

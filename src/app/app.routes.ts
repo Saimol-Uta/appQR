@@ -14,6 +14,7 @@ import { VehiclesCreate } from './features/vehicles/vehicles-create/vehicles-cre
 import { ClientsForm } from './features/clients/clients-form/clients-form';
 import { VehiclesForm } from './features/vehicles/vehicles-form/vehicles-form';
 import { CaseForm } from './features/cases/case-form/case-form';
+import { VehiclesDetail } from './features/vehicles/vehicles-detail/vehicles-detail';
 
 export const routes: Routes = [
     {
@@ -82,6 +83,10 @@ export const routes: Routes = [
                 path: 'vehicles/:id/edit',
                 component: VehiclesForm
             },
+            {
+                path: 'vehicles/:id',
+                component: VehiclesDetail
+            }
 
 
         ]

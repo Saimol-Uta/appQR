@@ -39,6 +39,14 @@ export interface TableDotBadgeConfig<TRow> {
     dotBaseClass?: string;
 }
 
+export interface TableTitleSubtitleConfig<TRow> {
+    title: (row: TRow) => string;
+    subtitle?: (row: TRow) => string;
+    titleClass?: string;
+    subtitleClass?: string;
+    wrapperClass?: string;
+}
+
 export interface TableColumn<TRow extends object> {
     id: string;
     header: string;
@@ -50,6 +58,7 @@ export interface TableColumn<TRow extends object> {
     identification?: TableIdentificationConfig<TRow>;
     badge?: TableBadgeConfig<TRow>;
     dotBadge?: TableDotBadgeConfig<TRow>;
+    titleSubtitle?: TableTitleSubtitleConfig<TRow>;
 }
 
 export interface TableCellContext<TRow extends object> {
@@ -82,6 +91,9 @@ export class TableComponent<TRow extends object = object> {
     private readonly defaultBadgeBaseClass = 'inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold';
     private readonly defaultDotBadgeBaseClass = 'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold';
     private readonly defaultDotBaseClass = 'h-1.5 w-1.5 shrink-0 rounded-full';
+    private readonly defaultTitleClass = 'text-sm font-semibold text-text-primary';
+    private readonly defaultSubtitleClass = 'text-xs text-text-muted';
+    private readonly defaultTitleSubtitleWrapperClass = 'space-y-0.5';
 
     hasActionsColumn(): boolean {
         return !!this.actionsTemplate() || this.actions().length > 0;
@@ -162,6 +174,10 @@ export class TableComponent<TRow extends object = object> {
         return !!column.dotBadge;
     }
 
+    hasTitleSubtitleRenderer(column: TableColumn<TRow>): boolean {
+        return !!column.titleSubtitle;
+    }
+
     resolveIdentificationWrapperClass(column: TableColumn<TRow>): string {
         return column.identification?.wrapperClass ?? this.defaultIdentificationWrapperClass;
     }
@@ -216,5 +232,25 @@ export class TableComponent<TRow extends object = object> {
         const baseClass = column.dotBadge?.dotBaseClass ?? this.defaultDotBaseClass;
         const extraClass = column.dotBadge?.dotClassName ? column.dotBadge.dotClassName(row) : '';
         return extraClass ? `${baseClass} ${extraClass}` : baseClass;
+    }
+
+    resolveTitleText(column: TableColumn<TRow>, row: TRow): string {
+        return column.titleSubtitle ? column.titleSubtitle.title(row) : '';
+    }
+
+    resolveSubtitleText(column: TableColumn<TRow>, row: TRow): string {
+        return column.titleSubtitle?.subtitle ? column.titleSubtitle.subtitle(row) : '';
+    }
+
+    resolveTitleClass(column: TableColumn<TRow>): string {
+        return column.titleSubtitle?.titleClass ?? this.defaultTitleClass;
+    }
+
+    resolveSubtitleClass(column: TableColumn<TRow>): string {
+        return column.titleSubtitle?.subtitleClass ?? this.defaultSubtitleClass;
+    }
+
+    resolveTitleSubtitleWrapperClass(column: TableColumn<TRow>): string {
+        return column.titleSubtitle?.wrapperClass ?? this.defaultTitleSubtitleWrapperClass;
     }
 }

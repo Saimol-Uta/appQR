@@ -69,9 +69,4 @@
         [trackBy]="trackVehicleById">
     </app-table>
 
-    <ng-template #brandModelTemplate let-row>
-        <p class="text-sm font-semibold text-text-primary">{{ row.brand }} {{ row.model }}</p>
-        <p class="text-xs text-text-muted">VIN: {{ row.vin || 'N/A' }}</p>
-    </ng-template>
-
 </section>
