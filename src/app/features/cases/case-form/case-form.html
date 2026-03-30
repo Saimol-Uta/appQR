@@ -88,12 +88,15 @@
                         <option [ngValue]="client.id">{{ client.fullName }}</option>
                         }
                     </select>
+                    @if (isInvalid('clientId', 'required') || isInvalid('clientId', 'min')) {
+                    <small class="mt-1.5 block text-xs text-error">Seleccione un cliente.</small>
+                    }
                 </div>
 
                 <div>
                     <label for="case-vehicle"
                         class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-text-secondary">Vehículo</label>
-                    <select id="case-vehicle" formControlName="vehicleId"
+                    <select id="case-vehicle" formControlName="vehicleId" [disabled]="form.controls.vehicleId.disabled"
                         class="min-h-11 w-full rounded-lg border border-border bg-surface-alt px-3.5 py-2.5 text-sm text-text-primary transition duration-150 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-accent">
                         <option [ngValue]="null">Seleccione</option>
                         @for (vehicle of vehiclesByClient; track vehicle.id) {
@@ -102,6 +105,10 @@
                         </option>
                         }
                     </select>
+                    @if (form.controls.vehicleId.disabled) {
+                    <small class="mt-1.5 block text-xs text-text-muted">Seleccione un cliente para habilitar este
+                        campo.</small>
+                    }
                 </div>
             </div>
         </div>
@@ -117,6 +124,9 @@
                         class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-text-secondary">Sucursal</label>
                     <input id="case-branch" type="number" formControlName="branchId"
                         class="min-h-11 w-full rounded-lg border border-border bg-surface-alt px-3.5 py-2.5 text-sm text-text-primary transition duration-150 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-accent" />
+                    @if (isInvalid('branchId', 'required') || isInvalid('branchId', 'min')) {
+                    <small class="mt-1.5 block text-xs text-error">Ingrese una sucursal válida.</small>
+                    }
                 </div>
 
                 <div>
@@ -128,6 +138,9 @@
                         <option [value]="item.id">{{ item.name }}</option>
                         }
                     </select>
+                    @if (isInvalid('channelId', 'required') || isInvalid('channelId', 'min')) {
+                    <small class="mt-1.5 block text-xs text-error">Seleccione un canal válido.</small>
+                    }
                 </div>
 
                 <div>
@@ -139,6 +152,9 @@
                         <option [value]="item.id">{{ item.name }}</option>
                         }
                     </select>
+                    @if (isInvalid('reasonId', 'required') || isInvalid('reasonId', 'min')) {
+                    <small class="mt-1.5 block text-xs text-error">Seleccione un motivo válido.</small>
+                    }
                 </div>
 
                 <div>
@@ -150,6 +166,9 @@
                         <option [value]="item.id">{{ item.name }}</option>
                         }
                     </select>
+                    @if (isInvalid('priorityId', 'required') || isInvalid('priorityId', 'min')) {
+                    <small class="mt-1.5 block text-xs text-error">Seleccione una prioridad válida.</small>
+                    }
                 </div>
 
                 <div>
@@ -200,9 +219,20 @@
                             class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-text-secondary">Fecha
                             límite</label>
                         <input id="case-due-date" type="date" formControlName="dueDate"
+                            [disabled]="form.controls.dueDate.disabled"
                             class="min-h-11 w-full rounded-lg border border-border bg-surface-alt px-3.5 py-2.5 text-sm text-text-primary transition duration-150 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-accent" />
+                        @if (form.controls.dueDate.disabled) {
+                        <small class="mt-1.5 block text-xs text-text-muted">Seleccione primero la fecha del
+                            incidente.</small>
+                        }
                     </div>
                 </div>
+
+                @if (form.hasError('dueDateBeforeIncident') && (form.controls.dueDate.touched ||
+                form.controls.dueDate.dirty)) {
+                <small class="mt-1.5 block text-xs text-error">La fecha límite no puede ser anterior a la fecha del
+                    incidente.</small>
+                }
 
                 <div>
                     <label for="case-customer-response"
@@ -210,6 +240,9 @@
                         al cliente</label>
                     <textarea id="case-customer-response" formControlName="customerResponse" rows="3"
                         class="w-full rounded-lg border border-border bg-surface-alt px-3.5 py-2.5 text-sm text-text-primary transition duration-150 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-accent"></textarea>
+                    @if (isInvalid('customerResponse', 'maxlength')) {
+                    <small class="mt-1.5 block text-xs text-error">Máximo 1000 caracteres.</small>
+                    }
                 </div>
 
                 <div>
@@ -218,6 +251,9 @@
                         internas</label>
                     <textarea id="case-internal-notes" formControlName="internalNotes" rows="3"
                         class="w-full rounded-lg border border-border bg-surface-alt px-3.5 py-2.5 text-sm text-text-primary transition duration-150 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-accent"></textarea>
+                    @if (isInvalid('internalNotes', 'maxlength')) {
+                    <small class="mt-1.5 block text-xs text-error">Máximo 1000 caracteres.</small>
+                    }
                 </div>
 
                 <div>
@@ -226,6 +262,9 @@
                         de solución</label>
                     <textarea id="case-solution-summary" formControlName="solutionSummary" rows="3"
                         class="w-full rounded-lg border border-border bg-surface-alt px-3.5 py-2.5 text-sm text-text-primary transition duration-150 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-accent"></textarea>
+                    @if (isInvalid('solutionSummary', 'maxlength')) {
+                    <small class="mt-1.5 block text-xs text-error">Máximo 1000 caracteres.</small>
+                    }
                 </div>
             </div>
         </div>

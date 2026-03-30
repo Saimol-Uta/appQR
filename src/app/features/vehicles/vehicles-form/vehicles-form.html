@@ -1,169 +1,216 @@
-<section class="space-y-5 animate-fade-in-up">
+<section class="space-y-5 animate-fade-in-up" aria-label="Formulario de vehiculo">
 
-	<div class="flex items-center gap-3">
-		<a routerLink="/vehicles" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-border
+    <div class="flex items-center gap-3">
+        <a routerLink="/vehicles" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-border
 				   text-text-muted hover:text-text-primary hover:bg-surface hover:border-border-strong
 				   transition-colors duration-150 no-underline shrink-0" aria-label="Volver a vehiculos">
-			<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none"
-				stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-				aria-hidden="true">
-				<line x1="19" y1="12" x2="5" y2="12" />
-				<polyline points="12 19 5 12 12 5" />
-			</svg>
-		</a>
-		<div>
-			<p class="text-xs font-medium text-text-muted uppercase tracking-widest leading-none mb-0.5">
-				@if (isEditMode) {
-				Editar vehiculo
-				} @else {
-				Nuevo vehiculo
-				}
-			</p>
-			<h2 class="text-xl font-bold text-text-primary tracking-tight">
-				@if (isEditMode) {
-				Actualizar vehiculo
-				} @else {
-				Crear vehiculo
-				}
-			</h2>
-		</div>
-	</div>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12" />
+                <polyline points="12 19 5 12 12 5" />
+            </svg>
+        </a>
+        <div>
+            <p class="text-xs font-medium text-text-muted uppercase tracking-widest leading-none mb-0.5">
+                @if (isEditMode) {
+                Editar vehiculo
+                } @else {
+                Nuevo vehiculo
+                }
+            </p>
+            <h2 class="text-xl font-bold text-text-primary tracking-tight">
+                @if (isEditMode) {
+                Actualizar vehiculo
+                } @else {
+                Crear vehiculo
+                }
+            </h2>
+        </div>
+    </div>
 
-	<div class="max-w-3xl">
-		<div class="bg-surface rounded-xl border border-border shadow-sm overflow-hidden">
-			<div class="h-1 bg-linear-to-r from-accent/60 via-accent to-accent-hover"></div>
+    <div class="max-w-3xl">
+        <form [formGroup]="form" (ngSubmit)="save()"
+            class="bg-surface rounded-xl border border-border shadow-sm overflow-hidden">
+            <div class="h-1 bg-linear-to-r from-accent/60 via-accent to-accent-hover"></div>
 
-			<div class="p-6 sm:p-8 space-y-6">
-				<div class="grid grid-cols-1 sm:grid-cols-[1fr_1fr] gap-4 sm:gap-6">
-					<div>
-						<label for="plate"
-							class="block text-xs font-semibold text-text-secondary uppercase tracking-wide mb-1.5">Placa</label>
-						<input id="plate" [(ngModel)]="plate" type="text" placeholder="ABC-1234" class="w-full px-4 py-2.5 border border-border rounded-lg text-sm text-text-primary
+            <div class="p-6 sm:p-8 space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-[1fr_1fr] gap-4 sm:gap-6">
+                    <div>
+                        <label for="plate"
+                            class="block text-xs font-semibold text-text-secondary uppercase tracking-wide mb-1.5">Placa</label>
+                        <input id="plate" formControlName="plate" type="text" placeholder="ABC-1234" class="w-full px-4 py-2.5 border border-border rounded-lg text-sm text-text-primary
 								   placeholder-text-muted bg-surface-alt min-h-11
 								   focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent
 								   transition duration-150" />
-					</div>
-					<div>
-						<label for="vin"
-							class="block text-xs font-semibold text-text-secondary uppercase tracking-wide mb-1.5">VIN</label>
-						<input id="vin" [(ngModel)]="vin" type="text" placeholder="Identificador vehicular" class="w-full px-4 py-2.5 border border-border rounded-lg text-sm text-text-primary
+                        @if (isInvalid('plate', 'required')) {
+                        <small class="mt-1.5 block text-xs text-error">La placa es obligatoria.</small>
+                        } @else if (isInvalid('plate', 'pattern')) {
+                        <small class="mt-1.5 block text-xs text-error">Use formato como ABC-1234.</small>
+                        }
+                    </div>
+                    <div>
+                        <label for="vin"
+                            class="block text-xs font-semibold text-text-secondary uppercase tracking-wide mb-1.5">VIN</label>
+                        <input id="vin" formControlName="vin" type="text" placeholder="Identificador vehicular" class="w-full px-4 py-2.5 border border-border rounded-lg text-sm text-text-primary
 								   placeholder-text-muted bg-surface-alt min-h-11
 								   focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent
 								   transition duration-150" />
-					</div>
-				</div>
+                        @if (isInvalid('vin', 'pattern')) {
+                        <small class="mt-1.5 block text-xs text-error">VIN inválido (11 a 17 caracteres alfanuméricos,
+                            sin I O Q).</small>
+                        }
+                    </div>
+                </div>
 
-				<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
-					<div>
-						<label for="brand"
-							class="block text-xs font-semibold text-text-secondary uppercase tracking-wide mb-1.5">Marca</label>
-						<input id="brand" [(ngModel)]="brand" type="text" placeholder="Marca" class="w-full px-4 py-2.5 border border-border rounded-lg text-sm text-text-primary
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+                    <div>
+                        <label for="brand"
+                            class="block text-xs font-semibold text-text-secondary uppercase tracking-wide mb-1.5">Marca</label>
+                        <input id="brand" formControlName="brand" type="text" placeholder="Marca" class="w-full px-4 py-2.5 border border-border rounded-lg text-sm text-text-primary
 								   placeholder-text-muted bg-surface-alt min-h-11
 								   focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent
 								   transition duration-150" />
-					</div>
-					<div>
-						<label for="model"
-							class="block text-xs font-semibold text-text-secondary uppercase tracking-wide mb-1.5">Modelo</label>
-						<input id="model" [(ngModel)]="model" type="text" placeholder="Modelo" class="w-full px-4 py-2.5 border border-border rounded-lg text-sm text-text-primary
+                        @if (isInvalid('brand', 'required')) {
+                        <small class="mt-1.5 block text-xs text-error">La marca es obligatoria.</small>
+                        } @else if (isInvalid('brand', 'pattern') || isInvalid('brand', 'minlength')) {
+                        <small class="mt-1.5 block text-xs text-error">Ingrese una marca válida.</small>
+                        }
+                    </div>
+                    <div>
+                        <label for="model"
+                            class="block text-xs font-semibold text-text-secondary uppercase tracking-wide mb-1.5">Modelo</label>
+                        <input id="model" formControlName="model" type="text" placeholder="Modelo" class="w-full px-4 py-2.5 border border-border rounded-lg text-sm text-text-primary
 								   placeholder-text-muted bg-surface-alt min-h-11
 								   focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent
 								   transition duration-150" />
-					</div>
-					<div>
-						<label for="year"
-							class="block text-xs font-semibold text-text-secondary uppercase tracking-wide mb-1.5">Anio</label>
-						<input id="year" [(ngModel)]="year" type="number" min="1900" [max]="maxYear" class="w-full px-4 py-2.5 border border-border rounded-lg text-sm text-text-primary
+                        @if (isInvalid('model', 'required')) {
+                        <small class="mt-1.5 block text-xs text-error">El modelo es obligatorio.</small>
+                        } @else if (isInvalid('model', 'pattern') || isInvalid('model', 'minlength')) {
+                        <small class="mt-1.5 block text-xs text-error">Ingrese un modelo válido.</small>
+                        }
+                    </div>
+                    <div>
+                        <label for="year"
+                            class="block text-xs font-semibold text-text-secondary uppercase tracking-wide mb-1.5">Anio</label>
+                        <input id="year" formControlName="year" type="number" min="1900" [max]="maxYear" class="w-full px-4 py-2.5 border border-border rounded-lg text-sm text-text-primary
 								   placeholder-text-muted bg-surface-alt min-h-11
 								   focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent
 								   transition duration-150" />
-					</div>
-				</div>
+                        @if (isInvalid('year', 'required')) {
+                        <small class="mt-1.5 block text-xs text-error">El año es obligatorio.</small>
+                        } @else if (isInvalid('year', 'min') || isInvalid('year', 'max')) {
+                        <small class="mt-1.5 block text-xs text-error">El año debe estar entre 1900 y {{ maxYear
+                            }}.</small>
+                        }
+                    </div>
+                </div>
 
-				<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-					<div>
-						<label for="color"
-							class="block text-xs font-semibold text-text-secondary uppercase tracking-wide mb-1.5">Color</label>
-						<input id="color" [(ngModel)]="color" type="text" placeholder="Color" class="w-full px-4 py-2.5 border border-border rounded-lg text-sm text-text-primary
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                    <div>
+                        <label for="color"
+                            class="block text-xs font-semibold text-text-secondary uppercase tracking-wide mb-1.5">Color</label>
+                        <input id="color" formControlName="color" type="text" placeholder="Color" class="w-full px-4 py-2.5 border border-border rounded-lg text-sm text-text-primary
 								   placeholder-text-muted bg-surface-alt min-h-11
 								   focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent
 								   transition duration-150" />
-					</div>
-					<div>
-						<label for="mileage"
-							class="block text-xs font-semibold text-text-secondary uppercase tracking-wide mb-1.5">Kilometraje</label>
-						<input id="mileage" [(ngModel)]="mileage" type="number" min="0" class="w-full px-4 py-2.5 border border-border rounded-lg text-sm text-text-primary
+                        @if (isInvalid('color', 'pattern')) {
+                        <small class="mt-1.5 block text-xs text-error">Solo use letras y espacios para el color.</small>
+                        }
+                    </div>
+                    <div>
+                        <label for="mileage"
+                            class="block text-xs font-semibold text-text-secondary uppercase tracking-wide mb-1.5">Kilometraje</label>
+                        <input id="mileage" formControlName="mileage" type="number" min="0" class="w-full px-4 py-2.5 border border-border rounded-lg text-sm text-text-primary
 								   placeholder-text-muted bg-surface-alt min-h-11
 								   focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent
 								   transition duration-150" />
-					</div>
-				</div>
+                        @if (form.controls.mileage.disabled) {
+                        <small class="mt-1.5 block text-xs text-text-muted">Seleccione cliente para habilitar
+                            kilometraje.</small>
+                        } @else if (isInvalid('mileage', 'min')) {
+                        <small class="mt-1.5 block text-xs text-error">El kilometraje no puede ser negativo.</small>
+                        }
+                    </div>
+                </div>
 
-				<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-					<div>
-						<label for="engineNumber"
-							class="block text-xs font-semibold text-text-secondary uppercase tracking-wide mb-1.5">Numero
-							de motor</label>
-						<input id="engineNumber" [(ngModel)]="engineNumber" type="text" placeholder="Opcional" class="w-full px-4 py-2.5 border border-border rounded-lg text-sm text-text-primary
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                    <div>
+                        <label for="engineNumber"
+                            class="block text-xs font-semibold text-text-secondary uppercase tracking-wide mb-1.5">Numero
+                            de motor</label>
+                        <input id="engineNumber" formControlName="engineNumber" type="text" placeholder="Opcional"
+                            class="w-full px-4 py-2.5 border border-border rounded-lg text-sm text-text-primary
 								   placeholder-text-muted bg-surface-alt min-h-11
 								   focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent
 								   transition duration-150" />
-					</div>
-					<div>
-						<label for="chassisNumber"
-							class="block text-xs font-semibold text-text-secondary uppercase tracking-wide mb-1.5">Numero
-							de chasis</label>
-						<input id="chassisNumber" [(ngModel)]="chassisNumber" type="text" placeholder="Opcional" class="w-full px-4 py-2.5 border border-border rounded-lg text-sm text-text-primary
+                        @if (isInvalid('engineNumber', 'pattern')) {
+                        <small class="mt-1.5 block text-xs text-error">Solo se permiten letras, números y
+                            guiones.</small>
+                        }
+                    </div>
+                    <div>
+                        <label for="chassisNumber"
+                            class="block text-xs font-semibold text-text-secondary uppercase tracking-wide mb-1.5">Numero
+                            de chasis</label>
+                        <input id="chassisNumber" formControlName="chassisNumber" type="text" placeholder="Opcional"
+                            class="w-full px-4 py-2.5 border border-border rounded-lg text-sm text-text-primary
 								   placeholder-text-muted bg-surface-alt min-h-11
 								   focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent
 								   transition duration-150" />
-					</div>
-				</div>
+                        @if (isInvalid('chassisNumber', 'pattern')) {
+                        <small class="mt-1.5 block text-xs text-error">Solo se permiten letras, números y
+                            guiones.</small>
+                        }
+                    </div>
+                </div>
 
-				<div>
-					<label for="clientId"
-						class="block text-xs font-semibold text-text-secondary uppercase tracking-wide mb-1.5">Cliente
-						(solo activos)</label>
-					<select id="clientId" [(ngModel)]="clientId"
-						class="w-full px-3 py-2.5 border border-border rounded-lg text-sm text-text-primary bg-surface-alt
+                <div>
+                    <label for="clientId"
+                        class="block text-xs font-semibold text-text-secondary uppercase tracking-wide mb-1.5">Cliente
+                        (solo activos)</label>
+                    <select id="clientId" formControlName="clientId" class="w-full px-3 py-2.5 border border-border rounded-lg text-sm text-text-primary bg-surface-alt
 							   focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition duration-150">
-						<option value="">Seleccione un cliente</option>
-						@for (client of clients(); track client.id) {
-						<option [value]="client.id">{{ client.fullName }} - {{ client.identification }}</option>
-						}
-					</select>
-				</div>
+                        <option [ngValue]="0">Seleccione un cliente</option>
+                        @for (client of clients(); track client.id) {
+                        <option [ngValue]="client.id">{{ client.fullName }} - {{ client.identification }}</option>
+                        }
+                    </select>
+                    @if (isInvalid('clientId', 'min') || isInvalid('clientId', 'required')) {
+                    <small class="mt-1.5 block text-xs text-error">Seleccione un cliente activo.</small>
+                    }
+                </div>
 
-				<div class="border-t border-border pt-4">
-					<div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-3">
-						<a routerLink="/vehicles" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg text-sm font-medium
+                <div class="border-t border-border pt-4">
+                    <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-3">
+                        <a routerLink="/vehicles" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg text-sm font-medium
 								   text-text-secondary bg-surface-alt border border-border
 								   hover:bg-border hover:text-text-primary hover:border-border-strong
 								   transition-colors duration-150 min-h-11 no-underline cursor-pointer">
-							Cancelar
-						</a>
-						<button (click)="save()" [disabled]="!canSave" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg text-sm font-semibold
+                            Cancelar
+                        </a>
+                        <button type="submit" [disabled]="!canSave" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg text-sm font-semibold
 								   bg-accent hover:bg-accent-hover text-white
 								   shadow-md shadow-accent/25 hover:shadow-lg hover:shadow-accent/35
 								   transition-all duration-200 min-h-11 cursor-pointer
 								   focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2
 								   active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed">
-							<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none"
-								stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-								aria-hidden="true">
-								<polyline points="20 6 9 17 4 12" />
-							</svg>
-							@if (isEditMode) {
-							Actualizar vehiculo
-							} @else {
-							Guardar vehiculo
-							}
-						</button>
-					</div>
-				</div>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                            @if (isEditMode) {
+                            Actualizar vehiculo
+                            } @else {
+                            Guardar vehiculo
+                            }
+                        </button>
+                    </div>
+                </div>
 
-			</div>
-		</div>
-	</div>
+            </div>
+        </form>
+    </div>
 
 </section>
